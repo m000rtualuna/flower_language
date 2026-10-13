@@ -1,9 +1,204 @@
-@import 'tailwindcss';
+@import 'page-styles/home.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+@font-face {
+    font-family: 'Merriweather';
+    src: url('../fonts/Merriweather-Regular.ttf');
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+body {
+    font-family: 'Merriweather', sans-serif;
+    width: 100%;
+    background-color: #E2E2E2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+header {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.header-top-container {
+    background-color: #5e735b;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0.3em;
+}
+.header-top,
+.header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 80em;
+    width: 80%;
+    flex-wrap: wrap;
+    padding: 1% 0;
+    gap: 1em;
+}
+.footer-links a,
+.header-top a {
+    text-decoration: none;
+    color: #e2e2e2;
+    transition: color 0.2s ease-in-out;
+}
+.logo {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+}
+.header-bottom-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-bottom: #839880 3px solid;
+    padding: 0.3em;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 5%;
+    width: 30%;
+    flex-wrap: wrap;
+}
+nav a {
+    display: inline-block;
+    color: #2E432B;
+    transition: color 0.2s ease-in-out;
+}
+.search-container {
+    position: relative;
+    height: 2em;
+    width: 15em;
+}
+.search-container input {
+    height: 100%;
+    width: 100%;
+    background-color: rgba(46, 67, 43, 0.01);
+    padding: 0 2.5em 0 1em;
+    transition: background-color 0.2s ease-in-out;
+}
+input[type=search]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+.search-container input::placeholder {
+    color: #2E432B;
+    font-family: Merriweather, sans-serif;
+}
+.search-container button {
+    position: absolute;
+    right: 0.8em;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+}
+footer {
+    background-image: url('/public/images/footer-logo.svg');
+    background-repeat: no-repeat;
+    background-position: left;
+    background-size: contain;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: #5E735B;
+}
+.footer-content {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    height: 13em;
+    width: 80%;
+    max-width: 80em;
+    flex-wrap: wrap;
+    padding-bottom: 1em;
+}
+.footer-links a:hover,
+.header-top a:hover {
+    color: #fff;
+}
+nav a:hover,
+.list-nav a:hover {
+    color: #5e735b;
+}
+.btns-light {
+    text-decoration: none;
+    color: #E2E2E2;
+    display: flex;
+    border: 2px solid #E2E2E2;
+    height: 3em;
+    width: 12em;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(226, 226, 226, 0.1);
+    text-align: center;
+    transition: background-color 0.2s ease-in-out;
+}
+.btns-dark {
+    text-decoration: none;
+    color: #2E432B;
+    display: flex;
+    border: 2px solid #2E432B;
+    height: 3em;
+    width: 15em;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(46, 67, 43, 0.1);
+    text-align: center;
+    transition: background-color 0.2s ease-in-out;
+    font-size: 1em;
+}
+.btns-light:hover {
+    background-color: rgba(226, 226, 226, 0.3);
+    color: #fff;
+}
+.btns-dark:hover {
+    background-color: rgba(46, 67, 43, 0.15);
+}
+.search-container input:hover {
+    background-color: rgba(46, 67, 43, 0.1);
+}
+h2 {
+    font-weight: normal;
+    color: #2E432B;
+    text-align: center;
+    border-bottom: 3px solid #839880;
+    padding-bottom: 0.5rem;
+    width: calc(40%);
+}
+@media (max-width:1140px) {
+    nav,
+    .header-bottom,
+    .footer-links {
+        width: 100%;
+        justify-content: center;
+        gap: 1em;
+    }
+    .main-text p,
+    .main-text-right p {
+        font-size: 0.8em;
+    }
+    .btns-dark,
+    .btns-light {
+        height: 3em;
+        width: 11em;
+        font-size: 0.8em;
+    }
+}
+@media (max-width:400px) {
+    .header-top, .header-bottom {
+        justify-content: center;
+        align-items: center;
+    }
 }
