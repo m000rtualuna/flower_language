@@ -1,5 +1,5 @@
 @import 'page-styles/home.css';
-
+@import 'page-styles/auth.css';
 @font-face {
     font-family: 'Merriweather';
     src: url('../fonts/Merriweather-Regular.ttf');
@@ -43,7 +43,7 @@ header {
     gap: 1em;
 }
 .footer-links a,
-.header-top a {
+.header-top a, .auth {
     text-decoration: none;
     color: #e2e2e2;
     transition: color 0.2s ease-in-out;
@@ -177,10 +177,14 @@ h2 {
     padding-bottom: 0.5rem;
     width: calc(40%);
 }
-@media (max-width:1140px) {
+.error-list {
+    list-style: none;
+}
+@media (max-width: 1140px) {
     nav,
     .header-bottom,
-    .footer-links {
+    .footer-links,
+    .header-top {
         width: 100%;
         justify-content: center;
         gap: 1em;
@@ -196,7 +200,7 @@ h2 {
         font-size: 0.8em;
     }
 }
-@media (max-width:400px) {
+@media (max-width: 400px) {
     .header-top, .header-bottom {
         justify-content: center;
         align-items: center;

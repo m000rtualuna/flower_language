@@ -17,7 +17,14 @@
                 <img src="{{ asset('images/logo.svg') }}" alt="Логотип">
                 <span>Language of flowers</span>
             </a>
-            <a href="#">Профиль</a>
+            <div class="auth">
+                @guest
+                    <a href="{{ route('login') }}">Войти</a> /
+                    <a href="{{ route('register') }}">Зарегистрироваться</a>
+                @else
+                    <a href="">Профиль</a>
+                @endguest
+            </div>
         </div>
     </div>
     <div class="header-bottom-container">
