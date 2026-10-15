@@ -36,14 +36,19 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'login' => 'required|min:5|max:20|unique:users,login',
+            'login' => [
+                'required', 'min:5', 'max:20', 'unique:users,login', 'regex:/^[A-Za-z0-9_]+$/',
+            ],
             'password' => 'required|min:5|max:20',
         ], [
             'login.required' => 'Логин обязателен для заполнения',
             'login.unique' => 'Такой логин уже занят, попробуйте другой',
-            'login.max', 'login.min' => 'Логин должен содержать от 5 до 20 символов',
+            'login.regex' => 'Логин может содержать только английские буквы, цифры и символ подчёркивания',
+            'login.max' => 'Логин должен содержать не более 20 символов',
+            'login.min' => 'Логин должен содержать не менее 5 символов',
             'password.required' => 'Пароль обязателен для заполнения',
-            'password.max', 'password.min' => 'Пароль должен содержать от 5 до 20 символов',
+            'password.max' => 'Пароль должен содержать не более 20 символов',
+            'password.min' => 'Пароль должен содержать не менее 5 символов',
         ]);
         $userRole = Role::where('name', 'user')->firstOrFail();
         $user = User::create([
@@ -52,6 +57,13 @@ class AuthController extends Controller
             'role_fk' => $userRole->id,
         ]);
         Auth::login($user);
+        return redirect()->route('home');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
         return redirect()->route('home');
     }
 }

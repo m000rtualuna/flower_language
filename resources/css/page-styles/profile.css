@@ -1,0 +1,114 @@
+.profile {
+    background-image: url("/public/images/profile.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 15em;
+    border-bottom: #839880 3px solid;
+    position: relative;
+}
+.profile-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 1em;
+    width: 50%;
+    max-width: 50em;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+    background-color: #839880;
+    position: absolute;
+    top: 75%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+.profile-content a {
+    text-decoration: none;
+    color: #E2E2E2;
+    text-align: center;
+}
+.profile-links {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5em;
+}
+.profile-links button {
+    color: #e2e2e2;
+    background: none;
+    border: none;
+    font-size: 1em;
+    font-family: 'Merriweather', sans-serif;
+    display: inline;
+    cursor: pointer;
+}
+.default-avatar {
+    width: 5em;
+    height: 5em;
+    filter: brightness(0) invert(1);
+}
+.profile-content p {
+    font-size: 2em;
+    color: #E2E2E2;
+}
+.flowers-container {
+    gap: 3em;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    height: 35em;
+}
+.flower-cards {
+    display: flex;
+    gap: 4em;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 80em;
+}
+.flower-card {
+    background-color: #839880;
+    height: 22em;
+    width: 15em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #E2E2E2;
+    gap: 0.8em;
+    padding: 1em;
+    position: relative;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+}
+.flower-card img:first-child {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    height: 65%;
+    width: 95%;
+}
+.fav {
+    position: absolute;
+    right: 1.6em;
+    top: 1.2em;
+    width: 14%;
+    height: 14%;
+    background-image: url("/public/images/fav.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+@media (max-width: 600px) {
+    .profile-content {
+        width: 70%;
+    }
+    .flower-cards {
+        gap: 1em;
+    }
+    .flower-card {
+        height: 15em;
+        width: 10em;
+    }
+}

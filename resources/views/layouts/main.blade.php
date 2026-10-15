@@ -13,16 +13,16 @@
 <header>
     <div class="header-top-container">
         <div class="header-top">
-            <a href="#" class="logo">
+            <a href="{{ route('home') }}" class="logo">
                 <img src="{{ asset('images/logo.svg') }}" alt="Логотип">
                 <span>Language of flowers</span>
             </a>
             <div class="auth">
                 @guest
-                    <a href="{{ route('login') }}">Войти</a> /
+                    <a href="{{ route('login') }}">Войти</a> <span>|</span>
                     <a href="{{ route('register') }}">Зарегистрироваться</a>
                 @else
-                    <a href="">Профиль</a>
+                    <a href="{{ route('profile') }}">Профиль</a>
                 @endguest
             </div>
         </div>

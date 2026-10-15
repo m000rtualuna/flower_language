@@ -1,5 +1,6 @@
 @import 'page-styles/home.css';
 @import 'page-styles/auth.css';
+@import 'page-styles/profile.css';
 @font-face {
     font-family: 'Merriweather';
     src: url('../fonts/Merriweather-Regular.ttf');
@@ -43,7 +44,7 @@ header {
     gap: 1em;
 }
 .footer-links a,
-.header-top a, .auth {
+.header-top a {
     text-decoration: none;
     color: #e2e2e2;
     transition: color 0.2s ease-in-out;
@@ -125,7 +126,10 @@ footer {
     padding-bottom: 1em;
 }
 .footer-links a:hover,
-.header-top a:hover {
+.header-top a:hover,
+.auth a:hover,
+.profile-links a:hover,
+.profile-links button:hover {
     color: #fff;
 }
 nav a:hover,
@@ -179,6 +183,12 @@ h2 {
 }
 .error-list {
     list-style: none;
+}
+.auth,
+.profile-links {
+    color: #e2e2e2;
+    text-align: center;
+    transition: color 0.2s ease-in-out;
 }
 @media (max-width: 1140px) {
     nav,
