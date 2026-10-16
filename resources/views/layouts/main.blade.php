@@ -17,20 +17,33 @@
                 <img src="{{ asset('images/logo.svg') }}" alt="Логотип">
                 <span>Language of flowers</span>
             </a>
-            <div class="auth">
+            <nav class="nav-top">
                 @guest
                     <a href="{{ route('login') }}">Войти</a> <span>|</span>
                     <a href="{{ route('register') }}">Зарегистрироваться</a>
                 @else
+
+                    @php
+                        $unreadCount = \App\Models\Notification::where('user_fk', Auth::id())->where('is_read', false)->count();
+                    @endphp
+                    <a href="{{ route('notifications') }}" class="nav-notification-link">
+                        <img src="{{ asset('images/notification.svg') }}" alt="Уведомления"
+                             class="nav-notification-img">
+                        @if($unreadCount > 0)
+                            <span class="notification-badge">{{ $unreadCount }}</span>
+                        @endif
+                    </a>
+
                     <a href="{{ route('profile') }}">Профиль</a>
+                    <a href="{{ route('post.create') }}">Создать пост</a>
                 @endguest
-            </div>
+            </nav>
         </div>
     </div>
     <div class="header-bottom-container">
         <div class="header-bottom">
-            <nav>
-                <a href="#">О языке цветов</a>
+            <nav class="nav-bottom">
+                <a href="{{ route('home') }}">О языке цветов</a>
                 <a href="#">Список цветов</a>
             </nav>
             <form class="search-container">

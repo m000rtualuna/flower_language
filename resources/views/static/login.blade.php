@@ -8,7 +8,7 @@
     <div class="form-container">
         <h2>Вход</h2>
 
-        <form action="{{ route('login') }}" class="auth-form" method="post">
+        <form action="{{ route('login') }}" class="form" method="post">
             @csrf
             <div class="form-group">
                 <label for="login">Логин</label>

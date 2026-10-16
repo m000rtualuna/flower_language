@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use App\Models\Post;
+use App\Models\Category;
+use App\Models\Notification;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class PostController extends Controller
+{
+    public function create()
+    {
+        $categories = Category::all();
+        return view('static.post-create', compact('categories'));
+    }
+
+
+    public function save(Request $request)
+    {
+        $request->validate([
+            'title' => 'required|min:1|max:255',
+            'description' => 'required|min:100|max:10000',
+            'category_fk' => 'required|exists:categories,id',
+            'image' => 'required|mimes:png,jpg,jpeg|max:2048',
+            'notification' => 'boolean',
+            'notification_text' => 'nullable|max:255',
+        ]);
+
+        $data = $request->only(['title', 'description', 'category_fk']);
+        $data['user_fk'] = Auth::id();
+
+        $path = $request->file('image')->store('posts', 'public');
+        $data['image'] = $path;
+
+        $post = Post::create($data);
+
+        if ($request->boolean('notification')) {
+            $title = 'Новая статья!';
+            $description = mb_substr($post->description, 0, 500) . '...';
+
+            User::query()
+                ->each(function ($user) use ($post, $title, $description) {
+                    Notification::create([
+                        'user_fk' => $user->id,
+                        'post_fk' => $post->id,
+                        'title' => $title,
+                        'description' => $description,
+                        'is_read' => false,
+                    ]);
+                });
+        }
+
+        return redirect()->route('home');
+    }
+
+
+    public function notifications()
+    {
+        $notifications = Notification::where('user_fk', Auth::id())->orderByDesc('created_at')->paginate(20);
+
+        return view('static/notifications', compact('notifications'));
+    }
+
+
+    public function notificationsAllRead(Request $request)
+    {
+        Notification::where('user_fk', Auth::id())->where('is_read', false)->update([
+            'is_read' => true,
+        ]);
+
+        return back();
+    }
+}

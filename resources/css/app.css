@@ -1,6 +1,6 @@
 @import 'page-styles/home.css';
-@import 'page-styles/auth.css';
 @import 'page-styles/profile.css';
+@import 'page-styles/notification.css';
 @font-face {
     font-family: 'Merriweather';
     src: url('../fonts/Merriweather-Regular.ttf');
@@ -10,9 +10,10 @@
     padding: 0;
     box-sizing: border-box;
     text-decoration: none;
+    font-family: 'Merriweather', sans-serif;
+    overflow-wrap: break-word;
 }
 body {
-    font-family: 'Merriweather', sans-serif;
     width: 100%;
     background-color: #E2E2E2;
     display: flex;
@@ -30,7 +31,6 @@ header {
     width: 100%;
     display: flex;
     justify-content: center;
-    padding: 0.3em;
 }
 .header-top,
 .header-bottom {
@@ -43,11 +43,34 @@ header {
     padding: 1% 0;
     gap: 1em;
 }
-.footer-links a,
-.header-top a {
+.header-top a,
+.footer-links a {
     text-decoration: none;
     color: #e2e2e2;
     transition: color 0.2s ease-in-out;
+}
+.nav-notification-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+.nav-notification-img {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+.notification-badge {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.25rem;
+    background-color: #2E432B;
+    color: #e2e2e2;
+    padding: 0.1rem 0.4rem;
+    border-radius: 50%;
+    min-width: 1rem;
+    text-align: center;
+    font-size: 0.8rem;
 }
 .logo {
     display: flex;
@@ -63,14 +86,15 @@ header {
     border-bottom: #839880 3px solid;
     padding: 0.3em;
 }
-nav {
+.nav-bottom,
+.footer-links {
     display: flex;
     justify-content: space-between;
     gap: 5%;
     width: 30%;
     flex-wrap: wrap;
 }
-nav a {
+.nav-bottom a {
     display: inline-block;
     color: #2E432B;
     transition: color 0.2s ease-in-out;
@@ -127,12 +151,12 @@ footer {
 }
 .footer-links a:hover,
 .header-top a:hover,
-.auth a:hover,
+.nav-top a:hover,
 .profile-links a:hover,
 .profile-links button:hover {
     color: #fff;
 }
-nav a:hover,
+.nav-bottom a:hover,
 .list-nav a:hover {
     color: #5e735b;
 }
@@ -170,31 +194,117 @@ nav a:hover,
 .btns-dark:hover {
     background-color: rgba(46, 67, 43, 0.15);
 }
-.search-container input:hover {
+.search-container input:hover,
+.form-group input:hover,
+.form-group textarea:hover,
+.form-group select:hover,
+.form-group input[type="password"]:hover,
+.form-group input[type="text"]:hover,
+.form-group input[type="file"]:hover {
     background-color: rgba(46, 67, 43, 0.1);
 }
 h2 {
     font-weight: normal;
     color: #2E432B;
     text-align: center;
-    border-bottom: 3px solid #839880;
-    padding-bottom: 0.5rem;
-    width: calc(40%);
 }
 .error-list {
     list-style: none;
 }
-.auth,
+.nav-top,
 .profile-links {
     color: #e2e2e2;
     text-align: center;
     transition: color 0.2s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5em;
+}
+.form-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    gap: 1.5rem;
+    padding: 2rem 0;
+}
+.form {
+    max-width: 50rem;
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    transition: 0.2s ease-in-out;
+    align-items: center;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    color: #2E432B;
+}
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="file"],
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #2E432B;
+    background-color: rgba(46, 67, 43, 0.02);
+    color: #2E432B;
+    transition: all 0.2s ease-in-out;
+}
+.form-group input[type="file"]::-webkit-file-upload-button {
+    display: none;
+}
+.form-group textarea::placeholder,
+.form-group select option {
+    color: #5b6e5b;
+}
+.checkbox-group {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+}
+.checkbox-group input[type="checkbox"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    border: 0;
+}
+.checkbox-group label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #2E432B;
+    border-radius: 5px;
+    flex-shrink: 0;
+    transition: all 0.2s ease-in-out;
+}
+.checkbox-group input[type="checkbox"]:checked + label::before {
+    background-image: url("/public/images/agree.svg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
 }
 @media (max-width: 1140px) {
-    nav,
+    .nav-bottom,
     .header-bottom,
     .footer-links,
-    .header-top {
+    .header-top,
+    .title {
         width: 100%;
         justify-content: center;
         gap: 1em;
@@ -208,6 +318,10 @@ h2 {
         height: 3em;
         width: 11em;
         font-size: 0.8em;
+    }
+    .form,
+    .notifications-content {
+        width: 70%;
     }
 }
 @media (max-width: 400px) {

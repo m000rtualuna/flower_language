@@ -8,11 +8,11 @@
     <div class="form-container">
         <h2>Редактирование профиля</h2>
 
-        <form action="{{ route('profile.update') }}" class="auth-form" method="post">
+        <form action="{{ route('profile.update') }}" class="form" method="post">
             @csrf
             <div class="form-group">
                 <label for="login">Логин</label>
-                <input type="text" id="login" name="login" value="{{ old('login', $user->login) }}" required>
+                <input type="text" id="login" name="login" value="{{ old('login', $user->login) }}">
 
                 @if ($errors->has('login'))
                     <ul class="error-list">
@@ -25,7 +25,7 @@
 
             <div class="form-group">
                 <label for="password">Пароль (оставьте поле пустым, чтобы не менять)</label>
-                <input type="password" id="password" name="password" minlength="5" maxlength="20">
+                <input type="password" id="password" name="password">
 
                 @if ($errors->has('password'))
                     <ul class="error-list">

@@ -1,0 +1,31 @@
+.notifications-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+}
+.notifications-content {
+    background-color: rgba(46, 67, 43, 0.2);
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 1em;
+}
+.title {
+    display: flex;
+    width: 60%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.title button {
+    border: none;
+    background: none;
+    color: #2E432B;
+    font-size: 1rem;
+    cursor: pointer;
+}
