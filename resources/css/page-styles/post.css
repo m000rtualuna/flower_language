@@ -1,0 +1,39 @@
+.page-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6em;
+    width: 100%;
+    min-height: 100vh;
+}
+.main {
+    width: 80%;
+    max-width: 80em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2em;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.main .main-content {
+    width: 60%;
+    line-height: 1.5;
+}
+.main .main-content p {
+    color: #2E432B;
+    line-height: 2.5em;
+    flex-wrap: wrap;
+}
+.main-img {
+    width: 30%;
+    height: 20em;
+    overflow: hidden;
+}
+.main-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}

@@ -10,7 +10,7 @@ use App\Models\Role;
 
 class AuthController extends Controller
 {
-    public function showLogin()
+    public function loginView()
     {
         return view('static.login');
     }
@@ -28,7 +28,7 @@ class AuthController extends Controller
         return back()->withErrors(['login' => 'Неверные логин или пароль']);
     }
 
-    public function showRegister()
+    public function registerView()
     {
         return view('static.register');
     }

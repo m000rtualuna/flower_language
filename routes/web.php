@@ -7,18 +7,20 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::get('/register', [AuthController::class, 'registerView'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/login', [AuthController::class, 'loginView'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
-Route::get('/profile', [ProfileController::class, 'showProfile'])->name('profile');
-Route::get('/profile/edit', [ProfileController::class, 'showEdit'])->name('profile.edit');
-Route::post('/profile/edit', [ProfileController::class, 'update'])->name('profile.update');
-Route::get('/post/create', [PostController::class, 'create'])->name('post.create');
-Route::post('/post/save', [PostController::class, 'save'])->name('post.save');
+Route::get('/profile', [ProfileController::class, 'profileView'])->name('profile');
+Route::get('/profile/edit', [ProfileController::class, 'profileEdit'])->name('profile.edit');
+Route::post('/profile/edit', [ProfileController::class, 'profileUpdate'])->name('profile.update');
+Route::get('/post/create', [PostController::class, 'postCreate'])->name('post.create');
+Route::post('/post/save', [PostController::class, 'postSave'])->name('post.save');
+Route::get('/posts', [PostController::class, 'postsView'])->name('posts');
+Route::get('/post/{id}', [PostController::class, 'postView'])->name('post.view');
+Route::get('/post/{id}/edit', [PostController::class, 'postEdit'])->name('post.edit');
+Route::put('/post/{id}', [PostController::class, 'postUpdate'])->name('post.update');
+Route::delete('/post/{id}', [PostController::class, 'postDelete'])->name('post.delete');
 Route::get('/notifications', [PostController::class, 'notifications'])->name('notifications');
 Route::post('/notifications/all-read', [PostController::class, 'notificationsAllRead'])->name('notifications.all-read');
-Route::get('posts', [PostController::class, 'showPosts'])->name('posts');
-
-

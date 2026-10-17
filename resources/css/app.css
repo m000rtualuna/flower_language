@@ -2,6 +2,7 @@
 @import 'page-styles/profile.css';
 @import 'page-styles/notification.css';
 @import 'page-styles/posts.css';
+@import 'page-styles/post.css';
 @font-face {
     font-family: 'Merriweather';
     src: url('../fonts/Merriweather-Regular.ttf');
@@ -88,7 +89,8 @@ header {
     padding: 0.3em;
 }
 .nav-bottom,
-.footer-links {
+.footer-links,
+.actions-group {
     display: flex;
     justify-content: space-between;
     gap: 5%;
@@ -306,7 +308,8 @@ h2 {
     .footer-links,
     .header-top,
     .title,
-    .list-nav {
+    .list-nav,
+    .actions-group {
         width: 100%;
         justify-content: center;
         gap: 1em;

@@ -11,14 +11,14 @@ use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller
 {
-    public function create()
+    public function postCreate()
     {
         $categories = Category::all();
         return view('static.post-create', compact('categories'));
     }
 
 
-    public function save(Request $request)
+    public function postSave(Request $request)
     {
         $request->validate([
             'title' => 'required|min:1|max:255',
@@ -56,6 +56,73 @@ class PostController extends Controller
         return redirect()->route('home');
     }
 
+    public function postsView(Request $request)
+    {
+        $query = Post::with('category')->latest();
+
+        if ($categoryId = $request->input('category')) {
+            $query->where('category_fk', $categoryId);
+        }
+
+        $posts = $query->paginate(1);
+        $categories = Category::all();
+
+        return view('static.posts', compact('posts', 'categories'));
+    }
+
+
+    public function postView(int $id)
+    {
+        $post = Post::with('category')->findOrFail($id);
+        return view('static.post', compact('post'));
+    }
+
+
+    public function postEdit(int $id)
+    {
+        $post = Post::findOrFail($id);
+        $categories = Category::all();
+        return view('static.post-edit', compact('post', 'categories'));
+    }
+
+
+    public function postUpdate(Request $request, int $id)
+    {
+        $request->validate([
+            'title' => 'required|min:1|max:255',
+            'description' => 'required|min:100|max:10000',
+            'category_fk' => 'required|exists:categories,id',
+            'image' => 'nullable|mimes:png,jpg,jpeg|max:2048',
+        ]);
+
+        $post = Post::findOrFail($id);
+
+        $data = $request->only(['title', 'description', 'category_fk']);
+
+        if ($request->hasFile('image')) {
+            if ($post->image) {
+                \Storage::disk('public')->delete($post->image);
+            }
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
+
+        $post->update($data);
+
+        return redirect()->route('post.view', $post->id);
+    }
+
+
+    public function postDelete(int $id)
+    {
+        $post = Post::findOrFail($id);
+        if ($post->image) {
+            \Storage::disk('public')->delete($post->image);
+        }
+        $post->delete();
+
+        return redirect()->back();
+    }
+
 
     public function notifications()
     {
@@ -72,20 +139,5 @@ class PostController extends Controller
         ]);
 
         return back();
-    }
-
-
-    public function showPosts(Request $request)
-    {
-        $query = Post::with('category')->latest();
-
-        if ($categoryId = $request->input('category')) {
-            $query->where('category_fk', $categoryId);
-        }
-
-        $posts = $query->paginate(1);
-        $categories = Category::all();
-
-        return view('static.posts', compact('posts', 'categories'));
     }
 }

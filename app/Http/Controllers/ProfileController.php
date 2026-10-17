@@ -9,18 +9,18 @@ use Illuminate\Support\Facades\Hash;
 
 class ProfileController extends Controller
 {
-    public function showProfile()
+    public function profileView()
     {
         return view('static.profile');
     }
 
-    public function showEdit()
+    public function profileEdit()
     {
         $user = Auth::user();
         return view('static.profile-edit', compact('user'));
     }
 
-    public function update(Request $request)
+    public function profileUpdate(Request $request)
     {
         /** @var \App\Models\User $user */
         $user = Auth::user();

@@ -23,7 +23,8 @@
     flex-wrap: wrap;
     align-items: center;
 }
-.title button {
+.title button,
+.title a {
     border: none;
     background: none;
     color: #2E432B;

@@ -25,7 +25,7 @@
                 <div class="flower-card">
                     <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}">
                     <p>{{ $post->title }}</p>
-                    <a href="#" class="btns-light">Узнать больше</a>
+                    <a href="{{ route('post.view', $post) }}" class="btns-light">Узнать больше</a>
                 </div>
             @endforeach
         </section>
