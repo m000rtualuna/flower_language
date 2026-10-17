@@ -27,4 +27,9 @@ class User extends Authenticatable
     {
         return 'login';
     }
+
+    public function favorites()
+    {
+        return $this->belongsToMany(Post::class, 'favorite_posts', 'user_fk', 'post_fk');
+    }
 }

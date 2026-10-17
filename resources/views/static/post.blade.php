@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-    <div class="page-container">
+    <div class="page-content">
         <div class="title">
             <h2>{{ $post->title }}</h2>
             <div class="actions-group">
@@ -15,6 +15,19 @@
                     @method('DELETE')
                     <button type="submit">Удалить</button>
                 </form>
+
+                @if(Auth::check())
+                    <form action="{{ route('post.favorite', $post->id) }}" method="POST">
+                        @csrf
+                        @if($post->is_favorited)
+                            <button type="submit" class="btns-dark">Убрать из избранного</button>
+                        @else
+                            <button type="submit" class="btns-dark">В избранное</button>
+                        @endif
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="btns-dark">Войти, чтобы добавить в избранное</a>
+                @endif
             </div>
         </div>
 

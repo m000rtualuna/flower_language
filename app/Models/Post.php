@@ -15,4 +15,10 @@ class Post extends Model
     {
         return $this->belongsTo(Category::class, 'category_fk', 'id');
     }
+
+    public function favoritedBy()
+    {
+        return $this->belongsToMany(User::class, 'favorite_posts', 'post_fk', 'user_fk');
+    }
+
 }

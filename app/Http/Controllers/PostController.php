@@ -75,6 +75,13 @@ class PostController extends Controller
     {
         $post = Post::with('category')->findOrFail($id);
         $post->increment('views');
+
+        if (Auth::check()) {
+            $post->is_favorited = (bool)Auth::user()->favorites()->find($post->id);
+        } else {
+            $post->is_favorited = false;
+        }
+
         return view('static.post', compact('post'));
     }
 
@@ -122,6 +129,25 @@ class PostController extends Controller
         $post->delete();
 
         return redirect()->back();
+    }
+
+
+    public function toggleFavorite(Request $request, int $id)
+    {
+        $post = Post::findOrFail($id);
+        $user = Auth::user();
+
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        if ($user->favorites()->find($post->id)) {
+            $user->favorites()->detach($post);
+        } else {
+            $user->favorites()->attach($post);
+        }
+
+        return back();
     }
 
 

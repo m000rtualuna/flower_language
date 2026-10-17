@@ -24,3 +24,4 @@ Route::put('/post/{id}', [PostController::class, 'postUpdate'])->name('post.upda
 Route::delete('/post/{id}', [PostController::class, 'postDelete'])->name('post.delete');
 Route::get('/notifications', [PostController::class, 'notifications'])->name('notifications');
 Route::post('/notifications/all-read', [PostController::class, 'notificationsAllRead'])->name('notifications.all-read');
+Route::post('/post/{id}/favorite', [PostController::class, 'toggleFavorite'])->name('post.favorite');
