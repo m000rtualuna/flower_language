@@ -73,4 +73,19 @@ class PostController extends Controller
 
         return back();
     }
+
+
+    public function showPosts(Request $request)
+    {
+        $query = Post::with('category')->latest();
+
+        if ($categoryId = $request->input('category')) {
+            $query->where('category_fk', $categoryId);
+        }
+
+        $posts = $query->paginate(1);
+        $categories = Category::all();
+
+        return view('static.posts', compact('posts', 'categories'));
+    }
 }

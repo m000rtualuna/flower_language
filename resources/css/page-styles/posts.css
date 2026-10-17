@@ -1,0 +1,80 @@
+.page-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4em;
+    width: 100%;
+    min-height: 100vh;
+}
+.filtration-form select {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #2E432B;
+    background-color: rgba(46, 67, 43, 0.02);
+    color: #2E432B;
+    transition: all 0.2s ease-in-out;
+}
+.filtration-form select:hover {
+    background-color: rgba(46, 67, 43, 0.1);
+}
+.flower-cards {
+    display: flex;
+    gap: 4em;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 80em;
+}
+.flower-card {
+    background-color: #839880;
+    height: 22em;
+    width: 15em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #E2E2E2;
+    gap: 0.8em;
+    padding: 1em;
+    position: relative;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+}
+.flower-card img:first-child {
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    height: 65%;
+    width: 95%;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 80em;
+    height: 5em;
+}
+.pagination-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2em;
+}
+.pagination-content p {
+    color: #2E432B;
+}
+.pagination-content .active-page {
+    color: #839880;
+}
+.pagination-content img {
+    height: 1.5em;
+    width: 1.5em;
+}
+@media (max-width:600px) {
+    .flower-cards {
+        gap: 1em;
+    }
+    .flower-card {
+        height: 15em;
+        width: 10em;
+    }
+}

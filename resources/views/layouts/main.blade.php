@@ -44,7 +44,7 @@
         <div class="header-bottom">
             <nav class="nav-bottom">
                 <a href="{{ route('home') }}">О языке цветов</a>
-                <a href="#">Список цветов</a>
+                <a href="{{ route('posts') }}">Список цветов</a>
             </nav>
             <form class="search-container">
                 <input type="search" placeholder="Поиск">

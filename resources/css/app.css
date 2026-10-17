@@ -1,6 +1,7 @@
 @import 'page-styles/home.css';
 @import 'page-styles/profile.css';
 @import 'page-styles/notification.css';
+@import 'page-styles/posts.css';
 @font-face {
     font-family: 'Merriweather';
     src: url('../fonts/Merriweather-Regular.ttf');
@@ -304,7 +305,8 @@ h2 {
     .header-bottom,
     .footer-links,
     .header-top,
-    .title {
+    .title,
+    .list-nav {
         width: 100%;
         justify-content: center;
         gap: 1em;

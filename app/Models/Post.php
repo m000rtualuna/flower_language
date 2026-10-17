@@ -10,4 +10,9 @@ class Post extends Model
     use HasFactory;
 
     protected $fillable = ['title', 'description', 'image', 'notification', 'user_fk', 'category_fk'];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_fk', 'id');
+    }
 }

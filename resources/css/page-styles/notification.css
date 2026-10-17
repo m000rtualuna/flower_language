@@ -15,7 +15,8 @@
     gap: 1em;
     padding: 1em;
 }
-.title {
+.title,
+.list-nav {
     display: flex;
     width: 60%;
     justify-content: space-between;

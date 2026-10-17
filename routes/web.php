@@ -19,5 +19,6 @@ Route::get('/post/create', [PostController::class, 'create'])->name('post.create
 Route::post('/post/save', [PostController::class, 'save'])->name('post.save');
 Route::get('/notifications', [PostController::class, 'notifications'])->name('notifications');
 Route::post('/notifications/all-read', [PostController::class, 'notificationsAllRead'])->name('notifications.all-read');
+Route::get('posts', [PostController::class, 'showPosts'])->name('posts');
 
 
