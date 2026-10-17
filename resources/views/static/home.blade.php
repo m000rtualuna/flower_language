@@ -68,24 +68,20 @@
 
         <section class="popular-flowers">
             <h2>Популярные цветы</h2>
-            <div class="flower-cards">
-                <div class="flower-card">
-                    <img src="{{ asset('images/rose.png') }}" alt="Роза">
-                    <p>Роза</p>
-                    <a href="#" class="btns-light">Узнать больше</a>
-                </div>
-                <div class="flower-card">
-                    <img src="{{ asset('images/lily.png') }}" alt="Лилия">
-                    <p>Лилия</p>
-                    <a href="#" class="btns-light">Узнать больше</a>
-                </div>
-                <div class="flower-card">
-                    <img src="{{ asset('images/chrys.png') }}" alt="Хризантема">
-                    <p>Хризантема</p>
-                    <a href="#" class="btns-light">Узнать больше</a>
-                </div>
-            </div>
-            <a href="#" class="btns-dark">Перейти к списку цветов</a>
+            @if($topPosts->isEmpty())
+                <p>Пока нет популярных</p>
+            @else
+                <section class="flower-cards">
+                    @foreach($topPosts as $post)
+                        <div class="flower-card">
+                            <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}">
+                            <p>{{ $post->title }}</p>
+                            <a href="{{ route('post.view', $post) }}" class="btns-light">Узнать больше</a>
+                        </div>
+                    @endforeach
+                </section>
+            @endif
+            <a href="{{ route('posts') }}" class="btns-dark">Перейти к списку цветов</a>
         </section>
     </div>
 @endsection

@@ -9,7 +9,7 @@ class Post extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'description', 'image', 'notification', 'user_fk', 'category_fk'];
+    protected $fillable = ['title', 'description', 'image', 'notification', 'user_fk', 'category_fk', 'views'];
 
     public function category()
     {

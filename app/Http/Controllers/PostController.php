@@ -74,6 +74,7 @@ class PostController extends Controller
     public function postView(int $id)
     {
         $post = Post::with('category')->findOrFail($id);
+        $post->increment('views');
         return view('static.post', compact('post'));
     }
 
