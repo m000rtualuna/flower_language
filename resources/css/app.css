@@ -276,7 +276,7 @@ h2 {
     gap: 1rem;
     width: 100%;
 }
-.checkbox-group input[type="checkbox"] {
+.checkbox input[type="checkbox"] {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -286,7 +286,7 @@ h2 {
     clip: rect(0 0 0 0);
     border: 0;
 }
-.checkbox-group label::before {
+.checkbox label::before {
     content: '';
     display: inline-block;
     width: 20px;
@@ -296,7 +296,7 @@ h2 {
     flex-shrink: 0;
     transition: all 0.2s ease-in-out;
 }
-.checkbox-group input[type="checkbox"]:checked + label::before {
+.checkbox input[type="checkbox"]:checked + label::before {
     background-image: url("/public/images/agree.svg");
     background-size: contain;
     background-repeat: no-repeat;

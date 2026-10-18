@@ -12,14 +12,14 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $adminRole = Role::firstOrCreate(['name' => 'admin']);
-        $userRole = Role::firstOrCreate(['name' => 'user']);
+        $adminRole = Role::firstOrCreate(['role_name' => 'admin']);
+        $userRole = Role::firstOrCreate(['role_name' => 'user']);
 
         User::firstOrCreate(
             ['login' => 'asdasd'],
             [
                 'password' => Hash::make('asdasd'),
-                'role_fk' => $adminRole->id,
+                'role_id' => $adminRole->id,
             ]
         );
 

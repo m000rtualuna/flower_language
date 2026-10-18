@@ -9,5 +9,5 @@ class Notification extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'description', 'is_read', 'user_fk', 'post_fk'];
+    protected $fillable = ['title', 'description', 'is_read', 'user_id', 'post_id'];
 }

@@ -23,14 +23,14 @@ class PostController extends Controller
         $request->validate([
             'title' => 'required|min:1|max:255',
             'description' => 'required|min:100|max:10000',
-            'category_fk' => 'required|exists:categories,id',
+            'category_id' => 'required|exists:categories,id',
             'image' => 'required|mimes:png,jpg,jpeg|max:2048',
             'notification' => 'boolean',
             'notification_text' => 'nullable|max:255',
         ]);
 
-        $data = $request->only(['title', 'description', 'category_fk']);
-        $data['user_fk'] = Auth::id();
+        $data = $request->only(['title', 'description', 'category_id']);
+        $data['user_id'] = Auth::id();
 
         $path = $request->file('image')->store('posts', 'public');
         $data['image'] = $path;
@@ -44,8 +44,8 @@ class PostController extends Controller
             User::query()
                 ->each(function ($user) use ($post, $title, $description) {
                     Notification::create([
-                        'user_fk' => $user->id,
-                        'post_fk' => $post->id,
+                        'user_id' => $user->id,
+                        'post_id' => $post->id,
                         'title' => $title,
                         'description' => $description,
                         'is_read' => false,
@@ -56,12 +56,13 @@ class PostController extends Controller
         return redirect()->route('home');
     }
 
+
     public function postsView(Request $request)
     {
         $query = Post::with('category')->latest();
 
         if ($categoryId = $request->input('category')) {
-            $query->where('category_fk', $categoryId);
+            $query->where('category_id', $categoryId);
         }
 
         $posts = $query->paginate(1);
@@ -73,11 +74,19 @@ class PostController extends Controller
 
     public function postView(int $id)
     {
-        $post = Post::with('category')->findOrFail($id);
+        $post = Post::with([
+            'category',
+            'comments.user',
+            'comments.likes'
+        ])
+            ->findOrFail($id);
+
+        $post->comments->loadCount('likes');
+
         $post->increment('views');
 
         if (Auth::check()) {
-            $post->is_favorited = (bool)Auth::user()->favorites()->find($post->id);
+            $post->is_favorited = (bool)Auth::user()->favorites()->where('post_id', $post->id)->exists();
         } else {
             $post->is_favorited = false;
         }
@@ -99,13 +108,13 @@ class PostController extends Controller
         $request->validate([
             'title' => 'required|min:1|max:255',
             'description' => 'required|min:100|max:10000',
-            'category_fk' => 'required|exists:categories,id',
+            'category_id' => 'required|exists:categories,id',
             'image' => 'nullable|mimes:png,jpg,jpeg|max:2048',
         ]);
 
         $post = Post::findOrFail($id);
 
-        $data = $request->only(['title', 'description', 'category_fk']);
+        $data = $request->only(['title', 'description', 'category_id']);
 
         if ($request->hasFile('image')) {
             if ($post->image) {
@@ -146,24 +155,6 @@ class PostController extends Controller
         } else {
             $user->favorites()->attach($post);
         }
-
-        return back();
-    }
-
-
-    public function notifications()
-    {
-        $notifications = Notification::where('user_fk', Auth::id())->orderByDesc('created_at')->paginate(20);
-
-        return view('static/notifications', compact('notifications'));
-    }
-
-
-    public function notificationsAllRead(Request $request)
-    {
-        Notification::where('user_fk', Auth::id())->where('is_read', false)->update([
-            'is_read' => true,
-        ]);
 
         return back();
     }

@@ -23,11 +23,11 @@
             </div>
 
             <div class="form-group">
-                <label for="category_fk">Категория</label>
-                <select id="category_fk" name="category_fk">
+                <label for="category_id">Категория</label>
+                <select id="category_id" name="category_id">
                     <option value="" disabled>Выберите категорию</option>
                     @foreach ($categories as $cat)
-                        <option value="{{ $cat->id }}" {{ $cat->id == $post->category_fk ? 'selected' : '' }}>
+                        <option value="{{ $cat->id }}" {{ $cat->id == $post->category_id ? 'selected' : '' }}>
                             {{ $cat->category_name }}
                         </option>
                     @endforeach

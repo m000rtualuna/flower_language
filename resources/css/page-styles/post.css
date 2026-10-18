@@ -28,3 +28,67 @@
     object-fit: cover;
     object-position: center;
 }
+.comments {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 80em;
+    flex-direction: column;
+    gap: 2em;
+}
+.add-comment-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 1em;
+}
+.add-comment-form textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #2E432B;
+    background-color: rgba(46, 67, 43, 0.02);
+    color: #2E432B;
+    transition: all 0.2s ease-in-out;
+}
+.add-comment-form textarea:hover {
+    background-color: rgba(46, 67, 43, 0.1);
+}
+.add-comment-form textarea::placeholder {
+    color: #5b6e5b;
+}
+.comment {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    background-color: rgba(46, 67, 43, 0.02);
+    padding: 1em;
+}
+.comment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+.comment-info p:nth-child(2) {
+    font-size: 1.2em;
+}
+.like {
+    border: none;
+    background: none;
+    color: #2E432B;
+    transition: all 0.2s ease-in-out;
+    font-size: 1em;
+    cursor: pointer;
+}
+.like:hover,
+.actions-group a:hover,
+.actions-group button:hover{
+    color: #5e735b;
+}
+.actions-group a,
+.actions-group button {
+    transition: all 0.2s ease-in-out;
+    color: #2E432B;
+}

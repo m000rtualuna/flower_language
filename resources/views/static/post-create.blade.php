@@ -22,8 +22,8 @@
             </div>
 
             <div class="form-group">
-                <label for="category_fk">Категория</label>
-                <select id="category_fk" name="category_fk">
+                <label for="category_id">Категория</label>
+                <select id="category_id" name="category_id">
                     <option value="" disabled selected>Выберите категорию</option>
                     @foreach ($categories as $cat)
                         <option value="{{ $cat->id }}">
@@ -38,7 +38,7 @@
                 <input type="file" id="image" name="image" accept="image/png,image/jpeg">
             </div>
 
-            <div class="checkbox-group">
+            <div class="checkbox">
                 <input type="checkbox" id="notification" name="notification" value="1">
                 <label for="notification">
                     Отправить уведомление о создании статьи всем пользователям

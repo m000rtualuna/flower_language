@@ -11,11 +11,10 @@ return new class extends Migration {
             $table->id();
             $table->string('login')->unique();
             $table->string('password');
-            $table->foreignId('role_fk')
+            $table->foreignId('role_id')
                 ->nullable()
                 ->constrained('roles')
                 ->onDelete('set null');
-            $table->rememberToken();
         });
     }
 

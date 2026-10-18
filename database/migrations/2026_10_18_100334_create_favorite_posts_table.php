@@ -9,9 +9,9 @@ return new class extends Migration {
     {
         Schema::create('favorite_posts', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_fk')->constrained('users')->onDelete('cascade');
-            $table->foreignId('post_fk')->constrained('posts')->onDelete('cascade');
-            $table->unique(['user_fk', 'post_fk']);
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('post_id')->constrained('posts')->onDelete('cascade');
+            $table->unique(['user_id', 'post_id']);
         });
     }
 

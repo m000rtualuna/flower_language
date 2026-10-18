@@ -24,7 +24,7 @@
                 @else
 
                     @php
-                        $unreadCount = \App\Models\Notification::where('user_fk', Auth::id())->where('is_read', false)->count();
+                        $unreadCount = \App\Models\Notification::where('user_id', Auth::id())->where('is_read', false)->count();
                     @endphp
                     <a href="{{ route('notifications') }}" class="nav-notification-link">
                         <img src="{{ asset('images/notification.svg') }}" alt="Уведомления"

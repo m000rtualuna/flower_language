@@ -12,9 +12,8 @@ return new class extends Migration {
             $table->string('title');
             $table->text('description');
             $table->boolean('is_read')->default(false);
-            $table->foreignId('user_fk')->constrained('users')->onDelete('cascade');
-            $table->foreignId('post_fk')->nullable()->constrained('posts')->onDelete('set null');
-            $table->timestamps();
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('post_id')->nullable()->constrained('posts')->onDelete('set null');
         });
     }
 

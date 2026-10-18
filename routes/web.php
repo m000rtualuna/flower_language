@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\CommentController;
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::get('/register', [AuthController::class, 'registerView'])->name('register');
@@ -22,6 +24,8 @@ Route::get('/post/{id}', [PostController::class, 'postView'])->name('post.view')
 Route::get('/post/{id}/edit', [PostController::class, 'postEdit'])->name('post.edit');
 Route::put('/post/{id}', [PostController::class, 'postUpdate'])->name('post.update');
 Route::delete('/post/{id}', [PostController::class, 'postDelete'])->name('post.delete');
-Route::get('/notifications', [PostController::class, 'notifications'])->name('notifications');
-Route::post('/notifications/all-read', [PostController::class, 'notificationsAllRead'])->name('notifications.all-read');
 Route::post('/post/{id}/favorite', [PostController::class, 'toggleFavorite'])->name('post.favorite');
+Route::get('/notifications', [NotificationController::class, 'notifications'])->name('notifications');
+Route::post('/notifications/all-read', [NotificationController::class, 'notificationsAllRead'])->name('notifications.all-read');
+Route::post('/post/{postId}/comment', [CommentController::class, 'commentCreate'])->name('comment.create');
+Route::post('/comment/{comment}/like', [CommentController::class, 'toggleLike'])->name('comment.like');

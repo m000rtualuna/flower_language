@@ -15,7 +15,7 @@ class User extends Authenticatable
     protected $fillable = [
         'login',
         'password',
-        'role_fk'
+        'role_id'
     ];
 
     protected $hidden = [
@@ -30,6 +30,6 @@ class User extends Authenticatable
 
     public function favorites()
     {
-        return $this->belongsToMany(Post::class, 'favorite_posts', 'user_fk', 'post_fk');
+        return $this->belongsToMany(Post::class, 'favorite_posts', 'user_id', 'post_id');
     }
 }

@@ -50,11 +50,11 @@ class AuthController extends Controller
             'password.max' => 'Пароль должен содержать не более 20 символов',
             'password.min' => 'Пароль должен содержать не менее 5 символов',
         ]);
-        $userRole = Role::where('name', 'user')->firstOrFail();
+        $userRole = Role::where('role_name', 'user')->firstOrFail();
         $user = User::create([
             'login' => $validated['login'],
             'password' => Hash::make($validated['password']),
-            'role_fk' => $userRole->id,
+            'role_id' => $userRole->id,
         ]);
         Auth::login($user);
         return redirect()->route('home');

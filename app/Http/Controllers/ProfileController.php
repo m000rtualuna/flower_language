@@ -12,13 +12,10 @@ class ProfileController extends Controller
     public function profileView()
     {
         $user = Auth::user();
-
         if (!$user) {
             return redirect()->route('login');
         }
-
         $favorites = $user->favorites()->get();
-
         return view('static.profile', compact('favorites'));
     }
 
