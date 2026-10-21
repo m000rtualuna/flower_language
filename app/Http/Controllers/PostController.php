@@ -59,7 +59,7 @@ class PostController extends Controller
 
     public function postsView(Request $request)
     {
-        $query = Post::with('category')->latest();
+        $query = Post::with('category')->orderBy('title', 'asc');
 
         if ($categoryId = $request->input('category')) {
             $query->where('category_id', $categoryId);

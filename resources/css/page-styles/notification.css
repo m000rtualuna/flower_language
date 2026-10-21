@@ -24,7 +24,8 @@
     align-items: center;
 }
 .title button,
-.title a {
+.title a,
+.form-btns {
     border: none;
     background: none;
     color: #2E432B;

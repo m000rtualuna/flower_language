@@ -17,6 +17,7 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/profile', [ProfileController::class, 'profileView'])->name('profile');
 Route::get('/profile/edit', [ProfileController::class, 'profileEdit'])->name('profile.edit');
 Route::post('/profile/edit', [ProfileController::class, 'profileUpdate'])->name('profile.update');
+Route::post('/profile/delete',[ProfileController::class, 'profileDelete'])->name('profile.delete');
 Route::get('/post/create', [PostController::class, 'postCreate'])->name('post.create');
 Route::post('/post/save', [PostController::class, 'postSave'])->name('post.save');
 Route::get('/posts', [PostController::class, 'postsView'])->name('posts');
@@ -28,4 +29,6 @@ Route::post('/post/{id}/favorite', [PostController::class, 'toggleFavorite'])->n
 Route::get('/notifications', [NotificationController::class, 'notifications'])->name('notifications');
 Route::post('/notifications/all-read', [NotificationController::class, 'notificationsAllRead'])->name('notifications.all-read');
 Route::post('/post/{postId}/comment', [CommentController::class, 'commentCreate'])->name('comment.create');
+Route::delete('/comment/{comment}', [CommentController::class, 'commentDelete'])->name('comment.delete');
 Route::post('/comment/{comment}/like', [CommentController::class, 'toggleLike'])->name('comment.like');
+Route::post('/posts/{postId}/reply', [CommentController::class, 'replyCreate'])->name('comment.reply');

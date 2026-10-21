@@ -54,8 +54,25 @@
                 <div class="comment">
                     <div class="comment-info">
                         <p>{{ $comment->user->login ?? 'Гость' }}</p>
-                        <p>{{ $comment->text }}</p>
-                        <p>{{ $comment->created_at->format('d.m.y H:i') }}</p>
+                        @if($comment->parent)
+                            <p>{{ $comment->parent->user->login ?? 'Гость' }}, {{ $comment->text }}</p>
+                        @else
+                            <p>{{ $comment->text }}</p>
+                        @endif
+                        <div class="form-actions-group">
+                            <p>{{ $comment->created_at->format('d.m.y H:i') }}</p> <span>|</span>
+
+                            <button type="button" class="form-btns" onclick="toggleReplyForm({{ $comment->id }})">
+                                Ответить
+                            </button>
+                            <span>|</span>
+
+                            <form action="{{ route('comment.delete', $comment->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="form-btns">Удалить</button>
+                            </form>
+                        </div>
                     </div>
 
                     <form action="{{ route('comment.like', $comment->id) }}" method="POST">
@@ -65,7 +82,22 @@
                         </button>
                     </form>
                 </div>
+                <form id="reply-form-{{ $comment->id }}" class="add-comment-form"
+                      action="{{ route('comment.reply', ['postId' => $post->id]) }}" method="POST"
+                      style="display:none">
+                    @csrf
+                    <input type="hidden" name="parent_id" value="{{ $comment->id }}">
+                    <textarea name="text" rows="2"></textarea>
+                    <button type="submit" class="btns-dark">Отправить</button>
+                </form>
             @endforeach
+
+            <script>
+                function toggleReplyForm(id) {
+                    const f = document.getElementById('reply-form-' + id);
+                    f.style.display = f.style.display === 'none' ? 'block' : 'none';
+                }
+            </script>
         </section>
     </div>
 @endsection

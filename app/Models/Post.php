@@ -19,21 +19,9 @@ class Post extends Model
         return $this->belongsTo(Category::class, 'category_id', 'id');
     }
 
-    public function favoritedBy()
-    {
-        return $this->belongsToMany(User::class, 'favorite_posts', 'post_id', 'user_id');
-    }
-
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class, 'post_id')
-            ->whereNull('parent_id')
-            ->orderBy('created_at', 'asc');
-    }
-
-    public function allComments(): HasMany
-    {
-        return $this->hasMany(Comment::class, 'post_id')
-            ->orderBy('created_at', 'asc');
+            ->orderBy('created_at', 'desc');
     }
 }

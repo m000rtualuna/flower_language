@@ -11,10 +11,19 @@
             <p>{{ Auth::user()->login ?? 'Гость' }}</p>
             <div class="profile-links">
                 <a href="{{ route('profile.edit') }}">Редактировать</a> <span>|</span>
+
                 <form action="{{ route('logout') }}" method="get">
                     @csrf
                     <button type="submit">Выйти</button>
                 </form>
+                <span>|</span>
+
+                <form action="{{ route('profile.delete') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="user_id" value="{{ auth()->id() }}">
+                    <button type="submit">Удалить</button>
+                </form>
+
             </div>
         </div>
     </section>

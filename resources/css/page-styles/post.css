@@ -92,3 +92,8 @@
     transition: all 0.2s ease-in-out;
     color: #2E432B;
 }
+.form-actions-group {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}

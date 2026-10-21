@@ -61,4 +61,19 @@ class ProfileController extends Controller
         $user->save();
         return redirect()->route('profile');
     }
+
+    public function profileDelete(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            abort(403);
+        }
+        $userId = (int)$request->input('user_id');
+        if ($userId !== $user->id) {
+            abort(403);
+        }
+        $user->delete();
+        Auth::logout();
+        return redirect()->route('home');
+    }
 }
