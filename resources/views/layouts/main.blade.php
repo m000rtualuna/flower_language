@@ -23,9 +23,6 @@
                     <a href="{{ route('register') }}">Зарегистрироваться</a>
                 @else
 
-                    @php
-                        $unreadCount = \App\Models\Notification::where('user_id', Auth::id())->where('is_read', false)->count();
-                    @endphp
                     <a href="{{ route('notifications') }}" class="nav-notification-link">
                         <img src="{{ asset('images/notification.svg') }}" alt="Уведомления"
                              class="nav-notification-img">
@@ -46,8 +43,8 @@
                 <a href="{{ route('home') }}">О языке цветов</a>
                 <a href="{{ route('posts') }}">Список цветов</a>
             </nav>
-            <form class="search-container">
-                <input type="search" placeholder="Поиск">
+            <form class="search-container" action="{{ route('posts') }}" method="GET">
+                <input type="search" name="q" placeholder="Поиск">
                 <button type="submit" class="button">
                     <img src="{{ asset('images/search.svg') }}" alt="Поиск">
                 </button>

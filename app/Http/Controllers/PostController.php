@@ -61,6 +61,10 @@ class PostController extends Controller
     {
         $query = Post::with('category')->orderBy('title', 'asc');
 
+        if ($q = $request->input('q')) {
+            $query->where('title', 'like', '%' . $q . '%');
+        }
+
         if ($categoryId = $request->input('category')) {
             $query->where('category_id', $categoryId);
         }
