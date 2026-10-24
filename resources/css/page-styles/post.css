@@ -1,28 +1,20 @@
-.main {
-    width: 80%;
-    max-width: 80em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 2em;
-    flex-direction: row;
-    flex-wrap: wrap;
-}
-.main .main-content {
+.flower-description {
     width: 60%;
     line-height: 1.5;
+    display: flex;
+    justify-content: space-between;
 }
-.main .main-content p {
+.flower-description p {
     color: #2E432B;
     line-height: 2.5em;
     flex-wrap: wrap;
 }
-.main-img {
-    width: 30%;
+.flower-img {
+    width: 40%;
     height: 20em;
     overflow: hidden;
 }
-.main-img img {
+.flower-img img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -43,20 +35,6 @@
     align-items: center;
     width: 100%;
     gap: 1em;
-}
-.add-comment-form textarea {
-    width: 100%;
-    padding: 1rem;
-    border: 2px solid #2E432B;
-    background-color: rgba(46, 67, 43, 0.02);
-    color: #2E432B;
-    transition: all 0.2s ease-in-out;
-}
-.add-comment-form textarea:hover {
-    background-color: rgba(46, 67, 43, 0.1);
-}
-.add-comment-form textarea::placeholder {
-    color: #5b6e5b;
 }
 .comment {
     display: flex;

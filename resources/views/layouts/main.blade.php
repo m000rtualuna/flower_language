@@ -33,6 +33,7 @@
 
                     <a href="{{ route('profile') }}">Профиль</a>
                     <a href="{{ route('post.create') }}">Создать пост</a>
+                    <a href="{{ route('users') }}">Пользователи</a>
                 @endguest
             </nav>
         </div>
@@ -53,7 +54,10 @@
     </div>
 </header>
 
-@yield('content')
+<main>
+    @yield('content')
+</main>
+
 
 <footer>
     <div class="footer-content">

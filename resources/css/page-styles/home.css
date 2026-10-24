@@ -1,11 +1,3 @@
-.page-content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8em;
-    width: 100%;
-}
 .banner {
     max-width: 120em;
     width: 100%;
@@ -44,7 +36,8 @@
     padding-bottom: 1rem;
     width: calc(30%);
 }
-main {
+.floriography-overview,
+.flower-overview {
     width: 80%;
     max-width: 80em;
     flex-direction: column;
@@ -52,21 +45,21 @@ main {
     align-items: center;
     gap: 1em;
 }
-.main-text {
+.floriography-definition {
     display: flex;
     justify-content: center;
     align-items: center;
     border-left: 3px solid #839880;
     flex-direction: column;
 }
-.main-text-right {
+.floriography-definition-right {
     display: flex;
     justify-content: center;
     align-items: center;
     border-right: 3px solid #839880;
 }
-.main-text p,
-.main-text-right p {
+.floriography-definition p,
+.floriography-definition-right p {
     color: #2e432b;
     width: 90%;
     line-height: 2.5em;
@@ -102,56 +95,20 @@ main {
     color: #e2e2e2;
     font-weight: normal;
 }
-.popular-flowers {
-    gap: 3em;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    margin-bottom: 10%;
-}
-.flower-cards {
+.flwrs-list {
     display: flex;
     gap: 4em;
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
-    max-width: 80em;
-}
-.flower-card {
-    background-color: #839880;
-    height: 22em;
-    width: 15em;
-    display: flex;
     flex-direction: column;
-    align-items: center;
-    color: #e2e2e2;
-    gap: 0.8em;
-    padding: 1em;
-    position: relative;
-    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
-}
-.flower-card img:first-child {
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    height: 65%;
-    width: 95%;
+    max-width: 80em;
+    width: 100%;
 }
 @media (max-width: 700px) {
-    .page-content {
-        gap: 3em;
+    .banner-content {
+        gap: 0.2em;
     }
     .banner-content p {
         font-size: 0.8em;
-    }
-    .flower-cards {
-        gap: 1em;
-    }
-    .flower-card {
-        height: 15em;
-        width: 10em;
-    }
-    .banner-content {
-        gap: 0.2em;
     }
 }

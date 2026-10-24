@@ -5,8 +5,8 @@
 @endsection
 
 @section('content')
-    <div class="notifications-container">
-        <div class="title">
+    <section class="notifications">
+        <div class="section-header">
             <h2>Уведомления</h2>
             <form action="{{ route('notifications.all-read') }}" method="POST">
                 @csrf
@@ -26,5 +26,6 @@
                 </div>
             @endforeach
         @endif
-    </div>
+    </section>
+
 @endsection

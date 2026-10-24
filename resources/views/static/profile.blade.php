@@ -28,7 +28,7 @@
         </div>
     </section>
 
-    <section class="flowers-container">
+    <section class="flwrs-list">
         <h2>Избранные</h2>
         @if($favorites->isEmpty())
             <p>Пусто</p>

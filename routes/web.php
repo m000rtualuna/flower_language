@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\CommentController;
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
@@ -17,7 +18,7 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/profile', [ProfileController::class, 'profileView'])->name('profile');
 Route::get('/profile/edit', [ProfileController::class, 'profileEdit'])->name('profile.edit');
 Route::post('/profile/edit', [ProfileController::class, 'profileUpdate'])->name('profile.update');
-Route::post('/profile/delete',[ProfileController::class, 'profileDelete'])->name('profile.delete');
+Route::post('/profile/delete', [ProfileController::class, 'profileDelete'])->name('profile.delete');
 Route::get('/post/create', [PostController::class, 'postCreate'])->name('post.create');
 Route::post('/post/save', [PostController::class, 'postSave'])->name('post.save');
 Route::get('/posts', [PostController::class, 'postsView'])->name('posts');
@@ -32,3 +33,7 @@ Route::post('/post/{postId}/comment', [CommentController::class, 'commentCreate'
 Route::delete('/comment/{comment}', [CommentController::class, 'commentDelete'])->name('comment.delete');
 Route::post('/comment/{comment}/like', [CommentController::class, 'toggleLike'])->name('comment.like');
 Route::post('/posts/{postId}/reply', [CommentController::class, 'replyCreate'])->name('comment.reply');
+Route::get('users', [UserController::class, 'usersView'])->name('users');
+Route::get('users/{user}/edit', [UserController::class, 'userEdit'])->name('user.edit');
+Route::put('users/{user}', [UserController::class, 'userUpdate'])->name('user.update');
+Route::delete('users/{user}', [UserController::class, 'userDelete'])->name('user.delete');
