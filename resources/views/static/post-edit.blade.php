@@ -14,12 +14,13 @@
 
             <div class="form-group">
                 <label for="title">Заголовок</label>
-                <input type="text" id="title" name="title">
+                <input type="text" id="title" name="title" value="{{ old('title', $post->title) }}">
             </div>
 
             <div class="form-group">
                 <label for="description">Описание</label>
-                <textarea id="description" name="description" rows="6"></textarea>
+                <textarea id="description" name="description"
+                          rows="6">{{ old('description', $post->description) }}</textarea>
             </div>
 
             <div class="form-group">
@@ -27,7 +28,8 @@
                 <select id="category_id" name="category_id">
                     <option value="" disabled>Выберите категорию</option>
                     @foreach ($categories as $cat)
-                        <option value="{{ $cat->id }}" {{ $cat->id == $post->category_id ? 'selected' : '' }}>
+                        <option
+                            value="{{ $cat->id }}" {{ old('category_id', $post->category_id) == $cat->id ? 'selected' : '' }}>
                             {{ $cat->category_name }}
                         </option>
                     @endforeach

@@ -9,27 +9,32 @@
         <div class="section-header">
             <h2>{{ $post->title }}</h2>
             <div class="actions-group">
-                <a href="{{ route('post.edit', $post->id) }}">Редактировать</a>
-                <form action="{{ route('post.delete', $post->id) }}" method="POST">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit">Удалить</button>
-                </form>
-
-                @if(Auth::check())
-                    <form action="{{ route('post.favorite', $post->id) }}" method="POST">
-                        @csrf
+                @auth
+                    @if(auth()->user()->role_id == 1)
+                        <a href="{{ route('post.edit', $post->id) }}">Редактировать</a>
+                        <form action="{{ route('post.delete', $post->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit">Удалить</button>
+                        </form>
+                    @else
                         @if($post->is_favorited)
-                            <button type="submit">Убрать из избранного</button>
+                            <form action="{{ route('post.favorite', $post->id) }}" method="POST">
+                                @csrf
+                                <button type="submit">Убрать из избранного</button>
+                            </form>
                         @else
-                            <button type="submit">В избранное</button>
+                            <form action="{{ route('post.favorite', $post->id) }}" method="POST">
+                                @csrf
+                                <button type="submit">В избранное</button>
+                            </form>
                         @endif
-                    </form>
-                @endif
+                    @endif
+                @endauth
             </div>
         </div>
         <div class="flower-description">
-            {!! nl2br(e($post->description)) !!}
+            <p> {!! nl2br(e($post->description)) !!} </p>
             <div class="flower-img">
                 @if($post->image)
                     <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}">
@@ -57,20 +62,26 @@
                     @else
                         <p>{{ $comment->text }}</p>
                     @endif
-                    <div class="form-actions-group">
-                        <p>{{ $comment->created_at->format('d.m.y H:i') }}</p> <span>|</span>
+                    @auth
+                        <div class="form-actions-group">
+                            <p>{{ $comment->created_at->format('d.m.y H:i') }}</p> <span>|</span>
 
-                        <button type="button" class="form-btns" onclick="toggleReplyForm({{ $comment->id }})">
-                            Ответить
-                        </button>
-                        <span>|</span>
+                            @if(auth()->user()->role_id == 2)
+                                <button type="button" class="form-btns" onclick="toggleReplyForm({{ $comment->id }})">
+                                    Ответить
+                                </button>
+                                <span>|</span>
+                            @endif
 
-                        <form action="{{ route('comment.delete', $comment->id) }}" method="POST">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="form-btns">Удалить</button>
-                        </form>
-                    </div>
+                            @if(auth()->id() == $comment->user_id || auth()->user()->role_id == 1)
+                                <form action="{{ route('comment.delete', $comment->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="form-btns">Удалить</button>
+                                </form>
+                            @endif
+                        </div>
+                    @endauth
                 </div>
 
                 <form action="{{ route('comment.like', $comment->id) }}" method="POST">

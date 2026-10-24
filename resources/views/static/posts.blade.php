@@ -7,7 +7,7 @@
 @section('content')
     <section class="flwrs-list">
         <div class="section-header">
-            <h2>Список цветов</h2>
+            <h2>Все цветы</h2>
             <form action="{{ route('posts') }}" method="GET" class="filtration-form">
                 <select name="category" onchange="this.form.submit()">
                     <option value="">Все категории</option>

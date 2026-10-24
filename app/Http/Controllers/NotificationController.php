@@ -10,7 +10,7 @@ class NotificationController extends Controller
 {
     public function notifications()
     {
-        $notifications = Notification::where('user_id', Auth::id())->orderByDesc('created_at')->paginate(20);
+        $notifications = Notification::where('user_id', Auth::id())->orderByDesc('created_at')->paginate(1);
         return view('static/notifications', compact('notifications'));
     }
 

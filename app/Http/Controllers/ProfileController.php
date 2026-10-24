@@ -6,16 +6,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
-
 class ProfileController extends Controller
 {
     public function profileView()
     {
-        $user = Auth::user();
-        if (!$user) {
-            return redirect()->route('login');
-        }
-        $favorites = $user->favorites()->get();
+        $favorites = Auth::user()->favorites()->get();
         return view('static.profile', compact('favorites'));
     }
 
@@ -29,9 +24,6 @@ class ProfileController extends Controller
     {
         /** @var \App\Models\User $user */
         $user = Auth::user();
-        if (!$user) {
-            abort(403);
-        }
         $validated = $request->validate([
             'login' => [
                 'required',
@@ -65,9 +57,6 @@ class ProfileController extends Controller
     public function profileDelete(Request $request)
     {
         $user = Auth::user();
-        if (!$user) {
-            abort(403);
-        }
         $userId = (int)$request->input('user_id');
         if ($userId !== $user->id) {
             abort(403);

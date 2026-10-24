@@ -23,17 +23,21 @@
                     <a href="{{ route('register') }}">Зарегистрироваться</a>
                 @else
 
-                    <a href="{{ route('notifications') }}" class="nav-notification-link">
-                        <img src="{{ asset('images/notification.svg') }}" alt="Уведомления"
-                             class="nav-notification-img">
-                        @if($unreadCount > 0)
-                            <span class="notification-badge">{{ $unreadCount }}</span>
-                        @endif
-                    </a>
+                    @if (auth()->check() && auth()->user()->role_id == 2)
+                        <a href="{{ route('notifications') }}" class="nav-notification-link">
+                            <img src="{{ asset('images/notification.svg') }}" alt="Уведомления"
+                                 class="nav-notification-img">
+                            @if($unreadCount > 0)
+                                <span class="notification-badge">{{ $unreadCount }}</span>
+                            @endif
+                        </a>
+                    @endif
 
                     <a href="{{ route('profile') }}">Профиль</a>
-                    <a href="{{ route('post.create') }}">Создать пост</a>
-                    <a href="{{ route('users') }}">Пользователи</a>
+                    @if(auth()->user()->role_id == 1)
+                        <a href="{{ route('post.create') }}">Создать пост</a>
+                        <a href="{{ route('users') }}">Пользователи</a>
+                    @endif
                 @endguest
             </nav>
         </div>

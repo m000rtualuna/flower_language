@@ -1,13 +1,25 @@
+.flower-overview {
+    padding: 1em 0 0 0;
+    width: 80%;
+    max-width: 80em;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
 .flower-description {
     width: 60%;
     line-height: 1.5;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
 }
 .flower-description p {
     color: #2E432B;
     line-height: 2.5em;
     flex-wrap: wrap;
+    width: 50%;
 }
 .flower-img {
     width: 40%;
@@ -23,7 +35,7 @@
 .comments {
     width: 50%;
     display: flex;
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
     max-width: 80em;
     flex-direction: column;
@@ -60,11 +72,6 @@
     font-size: 1em;
     cursor: pointer;
 }
-.like:hover,
-.actions-group a:hover,
-.actions-group button:hover{
-    color: #5e735b;
-}
 .actions-group a,
 .actions-group button {
     transition: all 0.2s ease-in-out;
@@ -74,4 +81,13 @@
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
+    gap: 0.5em;
+}
+.form-btns {
+    color: #2e432b;
+    cursor: pointer;
+    background: 0 0;
+    border: none;
+    font-size: 1rem;
+    transition: all 0.2s ease-in-out;
 }

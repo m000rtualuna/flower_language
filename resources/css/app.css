@@ -159,13 +159,16 @@ footer {
     color: #fff;
 }
 .nav-bottom a:hover,
-.list-nav a:hover {
+.list-nav a:hover
+.like:hover,
+.form-btns:hover,
+.section-header button:hover,
+.section-header a:hover {
     color: #5e735b;
 }
 main {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     gap: 4em;
     width: 100%;
@@ -180,13 +183,13 @@ main {
     align-items: center;
 }
 .section-header button,
-.section-header a,
-.form-btns {
+.section-header a {
     border: none;
     background: none;
     color: #2E432B;
     font-size: 1rem;
     cursor: pointer;
+    transition: color 0.2s ease-in-out;
 }
 .btns-link {
     color: #2e432b;
@@ -343,9 +346,10 @@ th, td {
     width: 100%;
     max-width: 80em;
     display: flex;
+    padding: 1em 0 0 0;
 }
 .notifications-content {
-    background-color: rgba(46, 67, 43, 0.2);
+    background-color: rgba(46, 67, 43, 0.02);
     width: 60%;
     display: flex;
     flex-direction: column;
@@ -356,7 +360,8 @@ th, td {
     .nav-bottom,
     .header-bottom,
     .footer-links,
-    .header-top {
+    .header-top,
+    .section-header {
         width: 100%;
         justify-content: center;
         gap: 1em;
@@ -371,6 +376,13 @@ th, td {
     .notifications-content,
     .comments {
         width: 70%;
+    }
+    .flower-description,
+    .flower-description p,
+    .actions-group,
+    .flower-img {
+        width: 100%;
+        justify-content: center;
     }
 }
 @media (max-width: 400px) {

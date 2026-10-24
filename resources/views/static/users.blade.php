@@ -44,4 +44,31 @@
         @endforeach
         </tbody>
     </table>
+
+    <div class="pagination">
+        <div class="pagination-content">
+            @unless($users->onFirstPage())
+                <a href="{{ $users->previousPageUrl() }}">
+                    <img src="{{asset('images/arrow-l.svg')}}" alt="стрелка влево">
+                </a>
+            @endunless
+
+            @for ($i = 1; $i <= $users->lastPage(); $i++)
+                @if ($i == $users->currentPage())
+                    <p class="active-page">{{ $i }}</p>
+                @else
+                    <a href="{{ $users->url($i) }}">
+                        <p>{{ $i }}</p>
+                    </a>
+                @endif
+            @endfor
+
+            @unless($users->onLastPage())
+                <a href="{{ $users->nextPageUrl() }}">
+                    <img src="{{asset('images/arrow-r.svg')}}" alt="стрелка вправо">
+                </a>
+            @endunless
+        </div>
+    </div>
+
 @endsection
