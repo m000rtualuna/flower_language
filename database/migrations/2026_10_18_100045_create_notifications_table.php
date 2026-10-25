@@ -14,6 +14,8 @@ return new class extends Migration {
             $table->boolean('is_read')->default(false);
             $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('post_id')->nullable()->constrained('posts')->onDelete('set null');
+            $table->timestamp('created_at')->nullable()->useCurrent();
+            $table->timestamp('updated_at')->nullable()->useCurrentOnUpdate();
         });
     }
 

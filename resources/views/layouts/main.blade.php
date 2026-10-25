@@ -66,8 +66,8 @@
 <footer>
     <div class="footer-content">
         <nav class="footer-links">
-            <a href="#">О языке цветов</a>
-            <a href="#">Список цветов</a>
+            <a href="{{ route('home') }}">О языке цветов</a>
+            <a href="{{ route('posts') }}">Список цветов</a>
         </nav>
     </div>
 </footer>

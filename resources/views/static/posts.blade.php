@@ -23,13 +23,15 @@
         @if($posts->isEmpty())
             <p>Пусто</p>
         @else
-            @foreach($posts as $post)
-                <div class="flower-card">
-                    <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}">
-                    <p>{{ $post->title }}</p>
-                    <a href="{{ route('post.view', $post) }}" class="btns-light">Узнать больше</a>
-                </div>
-            @endforeach
+            <div class="flower-cards">
+                @foreach($posts as $post)
+                    <div class="flower-card">
+                        <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}">
+                        <p>{{ $post->title }}</p>
+                        <a href="{{ route('post.view', $post) }}" class="btns-light">Узнать больше</a>
+                    </div>
+                @endforeach
+            </div>
     </section>
     @if($posts->hasPages())
         <div class="pagination">

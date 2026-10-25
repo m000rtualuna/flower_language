@@ -84,7 +84,6 @@ header {
     width: 100%;
     display: flex;
     justify-content: center;
-    border-bottom: #839880 3px solid;
     padding: 0.3em;
 }
 .nav-bottom,
@@ -174,6 +173,7 @@ main {
     width: 100%;
     min-height: 100vh;
     flex: 1;
+    background-color: #e2e2e2;
 }
 .section-header {
     display: flex;
@@ -237,7 +237,7 @@ textarea:hover,
 select:hover {
     background-color: rgba(46, 67, 43, 0.1);
 }
-h2 {
+h2, h1 {
     font-weight: normal;
     color: #2E432B;
     text-align: center;
@@ -335,8 +335,8 @@ th, td {
     padding: 1em;
     text-align: center;
     vertical-align: middle;
-    background-color: #bcbcbc;
     font-weight: normal;
+    background-color: rgba(46, 67, 43, 0.02);
 }
 .notifications {
     flex-direction: column;
@@ -383,6 +383,9 @@ th, td {
     .flower-img {
         width: 100%;
         justify-content: center;
+    }
+    .banner-content h1 {
+        font-size: 1em;
     }
 }
 @media (max-width: 400px) {

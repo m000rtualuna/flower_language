@@ -14,7 +14,7 @@ return new class extends Migration {
             $table->string('image')->nullable();
             $table->boolean('notification')->default(false);
             $table->unsignedInteger('views')->default(0);
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
         });
     }

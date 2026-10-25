@@ -3,18 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\Notification;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class NotificationController extends Controller
 {
     public function notifications()
     {
-        $notifications = Notification::where('user_id', Auth::id())->orderByDesc('created_at')->paginate(1);
+        $notifications = Notification::where('user_id', Auth::id())->orderByDesc('created_at')->paginate(10);
         return view('static/notifications', compact('notifications'));
     }
 
-    public function notificationsAllRead(Request $request)
+    public function notificationsAllRead()
     {
         Notification::where('user_id', Auth::id())->where('is_read', false)->update([
             'is_read' => true,

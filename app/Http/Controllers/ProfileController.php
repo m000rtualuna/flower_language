@@ -22,29 +22,10 @@ class ProfileController extends Controller
 
     public function profileUpdate(Request $request)
     {
-        /** @var \App\Models\User $user */
         $user = Auth::user();
         $validated = $request->validate([
-            'login' => [
-                'required',
-                'min:5',
-                'max:20',
-                'regex:/^[A-Za-z0-9_]+$/',
-                'unique:users,login,' . $user->id,
-            ],
-            'password' => [
-                'nullable',
-                'min:5',
-                'max:20',
-            ],
-        ], [
-            'login.required' => 'Логин обязателен для заполнения',
-            'login.unique' => 'Такой логин уже занят, попробуйте другой',
-            'login.regex' => 'Логин может содержать только английские буквы, цифры и символ подчёркивания',
-            'login.max' => 'Логин должен содержать не более 20 символов',
-            'login.min' => 'Логин должен содержать не менее 5 символов',
-            'password.min' => 'Пароль должен содержать не менее 5 символов',
-            'password.max' => 'Пароль не более 20 символов',
+            'login' => 'required|string|min:5|max:20|regex:/^[A-Za-z0-9_]+$/|unique:users,login,' . $user->id,
+            'password' => 'nullable|string|min:5|max:20',
         ]);
         $user->login = $validated['login'];
         if (!empty($validated['password'])) {

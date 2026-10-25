@@ -5,13 +5,13 @@
     flex-direction: column;
     display: flex;
     align-items: center;
-    gap: 1em;
+    gap: 2em;
 }
 .flower-description {
     width: 60%;
     line-height: 1.5;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
 }
@@ -19,7 +19,7 @@
     color: #2E432B;
     line-height: 2.5em;
     flex-wrap: wrap;
-    width: 50%;
+    text-align: justify;
 }
 .flower-img {
     width: 40%;
@@ -40,6 +40,7 @@
     max-width: 80em;
     flex-direction: column;
     gap: 2em;
+    padding-bottom: 10%;
 }
 .add-comment-form {
     display: flex;

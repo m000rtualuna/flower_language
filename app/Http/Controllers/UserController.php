@@ -11,7 +11,7 @@ class UserController extends Controller
     public function usersView()
     {
         return view('static/users', [
-            'users' => User::orderBy('id')->paginate(1),
+            'users' => User::orderBy('id')->paginate(10),
         ]);
     }
 
@@ -22,9 +22,8 @@ class UserController extends Controller
 
     public function userUpdate(Request $request, User $user)
     {
-        $current = Auth::user();
-        if ($current->id === $user->id) {
-            return redirect()->back();
+        if (Auth::id() === $user->id) {
+            return back();
         }
         $validated = $request->validate([
             'role' => ['required', 'in:user,admin'],
@@ -37,6 +36,9 @@ class UserController extends Controller
 
     public function userDelete(User $user)
     {
+        if (Auth::user()->id === $user->id) {
+            return redirect()->back();
+        }
         $user->delete();
         return redirect()->back();
     }

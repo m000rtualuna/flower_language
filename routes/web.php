@@ -11,30 +11,44 @@ use App\Http\Controllers\CommentController;
 use App\Http\Middlewares\RoleMiddleware;
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
+Route::get('/posts', [PostController::class, 'postsView'])->name('posts');
+Route::get('/post/{id}', [PostController::class, 'postView'])->name('post.view');
+
 Route::get('/register', [AuthController::class, 'registerView'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 Route::get('/login', [AuthController::class, 'loginView'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
-Route::get('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
-Route::get('/profile', [ProfileController::class, 'profileView'])->name('profile')->middleware('auth');
-Route::get('/profile/edit', [ProfileController::class, 'profileEdit'])->name('profile.edit')->middleware('auth');
-Route::post('/profile/edit', [ProfileController::class, 'profileUpdate'])->name('profile.update')->middleware('auth');
-Route::post('/profile/delete', [ProfileController::class, 'profileDelete'])->name('profile.delete')->middleware('auth');
-Route::get('/post/create', [PostController::class, 'postCreate'])->name('post.create')->middleware(RoleMiddleware::class . ':1');
-Route::post('/post/save', [PostController::class, 'postSave'])->name('post.save')->middleware(RoleMiddleware::class . ':1');
-Route::get('/posts', [PostController::class, 'postsView'])->name('posts');
-Route::get('/post/{id}', [PostController::class, 'postView'])->name('post.view');
-Route::get('/post/{id}/edit', [PostController::class, 'postEdit'])->name('post.edit')->middleware(RoleMiddleware::class . ':1');
-Route::put('/post/{id}', [PostController::class, 'postUpdate'])->name('post.update')->middleware(RoleMiddleware::class . ':1');
-Route::delete('/post/{id}', [PostController::class, 'postDelete'])->name('post.delete')->middleware(RoleMiddleware::class . ':1');
-Route::post('/post/{id}/favorite', [PostController::class, 'toggleFavorite'])->name('post.favorite')->middleware('auth');
-Route::get('/notifications', [NotificationController::class, 'notifications'])->name('notifications')->middleware(RoleMiddleware::class . ':2');
-Route::post('/notifications/all-read', [NotificationController::class, 'notificationsAllRead'])->name('notifications.all-read')->middleware(RoleMiddleware::class . ':2');
-Route::post('/post/{postId}/comment', [CommentController::class, 'commentCreate'])->name('comment.create')->middleware(RoleMiddleware::class . ':1');
-Route::delete('/comment/{comment}', [CommentController::class, 'commentDelete'])->name('comment.delete')->middleware('auth');
-Route::post('/comment/{comment}/like', [CommentController::class, 'toggleLike'])->name('comment.like')->middleware(RoleMiddleware::class . ':1');
-Route::post('/posts/{postId}/reply', [CommentController::class, 'replyCreate'])->name('comment.reply')->middleware(RoleMiddleware::class . ':1');
-Route::get('users', [UserController::class, 'usersView'])->name('users')->middleware(RoleMiddleware::class . ':1');
-Route::get('users/{user}/edit', [UserController::class, 'userEdit'])->name('user.edit')->middleware(RoleMiddleware::class . ':1');
-Route::put('users/{user}', [UserController::class, 'userUpdate'])->name('user.update')->middleware(RoleMiddleware::class . ':1');
-Route::delete('users/{user}', [UserController::class, 'userDelete'])->name('user.delete')->middleware(RoleMiddleware::class . ':1');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/profile', [ProfileController::class, 'profileView'])->name('profile');
+    Route::get('/profile/edit', [ProfileController::class, 'profileEdit'])->name('profile.edit');
+    Route::post('/profile/edit', [ProfileController::class, 'profileUpdate'])->name('profile.update');
+    Route::post('/profile/delete', [ProfileController::class, 'profileDelete'])->name('profile.delete');
+
+    Route::post('/post/{id}/favorite', [PostController::class, 'toggleFavorite'])->name('post.favorite');
+    Route::delete('/comment/{comment}', [CommentController::class, 'commentDelete'])->name('comment.delete');
+
+    Route::middleware(RoleMiddleware::class . ':1')->group(function () {
+        Route::get('/post/create', [PostController::class, 'postCreate'])->name('post.create');
+        Route::post('/post/save', [PostController::class, 'postSave'])->name('post.save');
+        Route::get('/post/{id}/edit', [PostController::class, 'postEdit'])->name('post.edit');
+        Route::put('/post/{id}', [PostController::class, 'postUpdate'])->name('post.update');
+        Route::delete('/post/{id}', [PostController::class, 'postDelete'])->name('post.delete');
+
+        Route::get('users', [UserController::class, 'usersView'])->name('users');
+        Route::get('users/{user}/edit', [UserController::class, 'userEdit'])->name('user.edit');
+        Route::put('users/{user}', [UserController::class, 'userUpdate'])->name('user.update');
+        Route::delete('users/{user}', [UserController::class, 'userDelete'])->name('user.delete');
+    });
+
+    Route::middleware(RoleMiddleware::class . ':2')->group(function () {
+        Route::get('/notifications', [NotificationController::class, 'notifications'])->name('notifications');
+        Route::post('/notifications/all-read', [NotificationController::class, 'notificationsAllRead'])->name('notifications.all-read');
+
+        Route::post('/post/{postId}/comment', [CommentController::class, 'commentCreate'])->name('comment.create');
+        Route::post('/posts/{postId}/reply', [CommentController::class, 'replyCreate'])->name('comment.reply');
+        Route::post('/comment/{comment}/like', [CommentController::class, 'toggleLike'])->name('comment.like');
+    });
+});

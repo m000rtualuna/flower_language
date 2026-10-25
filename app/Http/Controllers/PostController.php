@@ -23,25 +23,12 @@ class PostController extends Controller
     public function postSave(Request $request)
     {
         $validated = $request->validate([
-            'title' => 'required|min:1|max:255',
-            'description' => 'required|min:100|max:10000',
-            'category_id' => 'required|exists:categories,id',
+            'title' => 'required|string|min:1|max:255',
+            'description' => 'required|string|min:100|max:10000',
+            'category_id' => 'required|integer|exists:categories,id',
             'image' => 'required|mimes:png,jpg,jpeg|max:2048',
             'notification' => 'boolean',
-            'notification_text' => 'nullable|max:255',
-        ], [
-            'title.required' => 'Заголовок обязателен для заполнения',
-            'title.max' => 'Заголовок должен содержать не более 255 символов',
-            'description.required' => 'Описание обязательно для заполнения',
-            'description.min' => 'Описание должно содержать не менее 100 символов',
-            'description.max' => 'Описание должно содержать не более 10000 символов',
-            'category_id.required' => 'Выберите категорию',
-            'category_id.exists' => 'Выбранная категория не существует',
-            'image.required' => 'Загрузите изображение',
-            'image.mimes' => 'Изображение должно быть в формате PNG, JPG или JPEG',
-            'image.max' => 'Размер изображения не должен превышать 2 МБ',
-            'notification.boolean' => 'Некорректное значение уведомления',
-            'notification_text.max' => 'Текст уведомления должен содержать не более 255 символов',
+            'notification_text' => 'nullable|string|max:255',
         ]);
 
         $validated['user_id'] = Auth::id();
@@ -61,7 +48,31 @@ class PostController extends Controller
             });
         }
 
-        return redirect()->route('home');
+        return redirect()->route('posts');
+    }
+
+
+    public function postUpdate(Request $request, int $id)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|min:1|max:255',
+            'description' => 'required|string|min:100|max:10000',
+            'category_id' => 'required|integer|exists:categories,id',
+            'image' => 'nullable|mimes:png,jpg,jpeg|max:2048',
+        ]);
+
+        $post = Post::findOrFail($id);
+
+        if ($request->hasFile('image')) {
+            if ($post->image) {
+                Storage::disk('public')->delete($post->image);
+            }
+            $validated['image'] = $request->file('image')->store('posts', 'public');
+        }
+
+        $post->update($validated);
+
+        return redirect()->route('post.view', $post->id);
     }
 
 
@@ -78,7 +89,7 @@ class PostController extends Controller
         }
 
         return view('static.posts', [
-            'posts' => $query->paginate(1),
+            'posts' => $query->paginate(16),
             'categories' => Category::all(),
         ]);
     }
@@ -109,40 +120,6 @@ class PostController extends Controller
             'post' => Post::findOrFail($id),
             'categories' => Category::all(),
         ]);
-    }
-
-
-    public function postUpdate(Request $request, int $id)
-    {
-        $validated = $request->validate([
-            'title' => 'required|min:1|max:255',
-            'description' => 'required|min:100|max:10000',
-            'category_id' => 'required|exists:categories,id',
-            'image' => 'nullable|mimes:png,jpg,jpeg|max:2048',
-        ], [
-            'title.required' => 'Заголовок обязателен для заполнения',
-            'title.max' => 'Заголовок должен содержать не более 255 символов',
-            'description.required' => 'Описание обязательно для заполнения',
-            'description.min' => 'Описание должно содержать не менее 100 символов',
-            'description.max' => 'Описание должно содержать не более 10000 символов',
-            'category_id.required' => 'Выберите категорию',
-            'category_id.exists' => 'Выбранная категория не существует',
-            'image.mimes' => 'Изображение должно быть в формате PNG, JPG или JPEG',
-            'image.max' => 'Размер изображения не должен превышать 2 МБ',
-        ]);
-
-        $post = Post::findOrFail($id);
-
-        if ($request->hasFile('image')) {
-            if ($post->image) {
-                Storage::disk('public')->delete($post->image);
-            }
-            $validated['image'] = $request->file('image')->store('posts', 'public');
-        }
-
-        $post->update($validated);
-
-        return redirect()->route('post.view', $post->id);
     }
 
 

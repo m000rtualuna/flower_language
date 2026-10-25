@@ -14,7 +14,6 @@
             </form>
         </div>
 
-
         @if($notifications->isEmpty())
             <p>Нет уведомлений</p>
         @else
@@ -26,31 +25,5 @@
                 </div>
             @endforeach
         @endif
-
-        <div class="pagination">
-            <div class="pagination-content">
-                @unless($notifications->onFirstPage())
-                    <a href="{{ $notifications->previousPageUrl() }}">
-                        <img src="{{asset('images/arrow-l.svg')}}" alt="стрелка влево">
-                    </a>
-                @endunless
-
-                @for ($i = 1; $i <= $notifications->lastPage(); $i++)
-                    @if ($i == $notifications->currentPage())
-                        <p class="active-page">{{ $i }}</p>
-                    @else
-                        <a href="{{ $notifications->url($i) }}">
-                            <p>{{ $i }}</p>
-                        </a>
-                    @endif
-                @endfor
-
-                @unless($notifications->onLastPage())
-                    <a href="{{ $notifications->nextPageUrl() }}">
-                        <img src="{{asset('images/arrow-r.svg')}}" alt="стрелка вправо">
-                    </a>
-                @endunless
-            </div>
-        </div>
     </section>
 @endsection
