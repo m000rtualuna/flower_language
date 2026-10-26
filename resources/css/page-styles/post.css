@@ -1,5 +1,4 @@
 .flower-overview {
-    padding: 1em 0 0 0;
     width: 80%;
     max-width: 80em;
     flex-direction: column;
@@ -14,23 +13,8 @@
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-}
-.flower-description p {
     color: #2E432B;
-    line-height: 2.5em;
-    flex-wrap: wrap;
     text-align: justify;
-}
-.flower-img {
-    width: 40%;
-    height: 20em;
-    overflow: hidden;
-}
-.flower-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
 }
 .comments {
     width: 50%;
@@ -54,7 +38,7 @@
     justify-content: space-between;
     width: 100%;
     align-items: center;
-    background-color: rgba(46, 67, 43, 0.02);
+    background-color: rgba(46, 67, 43, 0.1);
     padding: 1em;
 }
 .comment-info {
@@ -65,30 +49,10 @@
 .comment-info p:nth-child(2) {
     font-size: 1.2em;
 }
-.like {
-    border: none;
-    background: none;
-    color: #2E432B;
-    transition: all 0.2s ease-in-out;
-    font-size: 1em;
-    cursor: pointer;
-}
-.actions-group a,
-.actions-group button {
-    transition: all 0.2s ease-in-out;
-    color: #2E432B;
-}
-.form-actions-group {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5em;
-}
 .form-btns {
     color: #2e432b;
     cursor: pointer;
     background: 0 0;
     border: none;
     font-size: 1rem;
-    transition: all 0.2s ease-in-out;
 }

@@ -19,7 +19,7 @@
             </a>
             <nav class="nav-top">
                 @guest
-                    <a href="{{ route('login') }}">Войти</a> <span>|</span>
+                    <a href="{{ route('login') }}">Войти</a>
                     <a href="{{ route('register') }}">Зарегистрироваться</a>
                 @else
 
@@ -33,11 +33,16 @@
                         </a>
                     @endif
 
-                    <a href="{{ route('profile') }}">Профиль</a>
                     @if(auth()->user()->role_id == 1)
-                        <a href="{{ route('post.create') }}">Создать пост</a>
-                        <a href="{{ route('users') }}">Пользователи</a>
+                        <div class="admin-dropdown">
+                            <span class="admin-dropdown-toggle">Управление</span>
+                            <div class="admin-dropdown-menu">
+                                <a href="{{ route('post.create') }}">Создать пост</a>
+                                <a href="{{ route('users') }}">Пользователи</a>
+                            </div>
+                        </div>
                     @endif
+                    <a href="{{ route('profile') }}">Профиль</a>
                 @endguest
             </nav>
         </div>

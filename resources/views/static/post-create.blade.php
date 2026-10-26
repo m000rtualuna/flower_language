@@ -38,14 +38,6 @@
                 <input type="file" id="image" name="image" accept="image/png,image/jpeg">
             </div>
 
-            <div class="checkbox">
-                <input type="checkbox" id="notification" name="notification" value="1">
-                <label for="notification">
-                    Отправить уведомление о создании статьи всем пользователям
-                </label>
-            </div>
-
-
             @if ($errors->any())
                 <div class="error">
                     @foreach ($errors->all() as $error)

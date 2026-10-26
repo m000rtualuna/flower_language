@@ -5,33 +5,23 @@
 @endsection
 
 @section('content')
-    <section class="profile">
-        <div class="profile-content">
-            <img src="{{ asset('images/default-avatar.svg') }}" alt="default-avatar" class="default-avatar">
-            <p>{{ Auth::user()->login ?? 'Гость' }}</p>
-            <div class="profile-links">
-                <a href="{{ route('profile.edit') }}">Редактировать</a> <span>|</span>
+
+    <section class="flwrs-list">
+        <div class="section-header">
+            <h2>Пользователь: {{ Auth::user()->login ?? 'Гость' }}</h2>
+            <div class="actions-group">
+                <a href="{{ route('profile.edit') }}">Редактировать</a>
 
                 <form action="{{ route('logout') }}" method="get">
                     @csrf
                     <button type="submit">Выйти</button>
                 </form>
-                <span>|</span>
-
-                <form action="{{ route('profile.delete') }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="user_id" value="{{ auth()->id() }}">
-                    <button type="submit">Удалить</button>
-                </form>
-
             </div>
         </div>
-    </section>
 
-    <section class="flwrs-list">
         <h2>Избранные</h2>
         @if($favorites->isEmpty())
-            <p>Пусто</p>
+            <p class="empty">Пусто</p>
         @else
             <section class="flower-cards">
                 @foreach($favorites as $post)

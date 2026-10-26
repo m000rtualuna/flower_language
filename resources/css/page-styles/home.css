@@ -19,13 +19,11 @@
     display: flex;
     flex-direction: column;
     gap: 2em;
+    color: #e2e2e2;
 }
 .banner-content p {
-    text-decoration: none;
-    color: #e2e2e2;
     font-size: 2em;
     width: 60%;
-    flex-wrap: wrap;
 }
 .banner-content h1 {
     font-size: 3em;
@@ -62,7 +60,7 @@
     color: #2e432b;
     width: 90%;
     line-height: 2.5em;
-    flex-wrap: wrap;
+    text-align: justify;
 }
 .registration {
     display: flex;
@@ -76,38 +74,25 @@
     color: #e2e2e2;
     flex-wrap: wrap;
     width: 100%;
-    border-top: 3px solid #5e735b;
-    border-bottom: 3px solid #5e735b;
     background-image: url('/public/images/flwr-2.png'), url('/public/images/flwr-3.png'), url('/public/images/flwr-1.png');
     background-position: 5% 15%, 75% 80%, 95% 35%;
     background-size: 15% auto, 5% auto, 15% auto;
     background-repeat: no-repeat, no-repeat, no-repeat;
 }
-.registration p:first-child {
-    font-size: 2em;
-}
-.registration p {
-    width: 100%;
-    line-height: 1.5em;
-}
-.registration h3 {
+.registration h2 {
     color: #e2e2e2;
     font-weight: normal;
-}
-.flwrs-list {
-    display: flex;
-    gap: 4em;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    max-width: 80em;
-    width: 100%;
 }
 @media (max-width: 700px) {
     .banner-content {
         gap: 0.2em;
     }
-    .banner-content p {
+    .banner-content h1 {
+        font-size: 1em;
+    }
+    .banner-content p,
+    .floriography-definition p,
+    .floriography-definition-right p {
         font-size: 0.8em;
     }
 }

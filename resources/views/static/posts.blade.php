@@ -21,7 +21,7 @@
         </div>
 
         @if($posts->isEmpty())
-            <p>Пусто</p>
+            <p class="empty">Пусто</p>
         @else
             <div class="flower-cards">
                 @foreach($posts as $post)

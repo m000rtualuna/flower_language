@@ -16,20 +16,18 @@
                         @method('DELETE')
                         <button type="submit">Удалить</button>
                     </form>
-                @else
-                    @if($post->is_favorited)
-                        <form action="{{ route('post.favorite', $post->id) }}" method="POST">
-                            @csrf
-                            <button type="submit">Убрать из избранного</button>
-                        </form>
-                    @else
-                        <form action="{{ route('post.favorite', $post->id) }}" method="POST">
-                            @csrf
-                            <button type="submit">В избранное</button>
-                        </form>
-                    @endif
                 @endif
             </div>
+
+            @if(auth()->check() && auth()->user()->role_id != 1)
+                <form action="{{ route('post.favorite', $post->id) }}" method="POST">
+                    @csrf
+                    <button type="submit">
+                        {{ $post->is_favorited ? 'Убрать из избранного' : 'В избранное' }}
+                    </button>
+                </form>
+            @endif
+
         </div>
         <div class="flower-description">
             <p> {!! nl2br(e($post->description)) !!} </p>
@@ -55,7 +53,7 @@
             </div>
         @endif
 
-        @foreach($post->comments as $comment)
+        @forelse($post->comments as $comment)
             <div class="comment">
                 <div class="comment-info">
                     <p>{{ $comment->user->login ?? 'Гость' }}</p>
@@ -87,8 +85,8 @@
 
                 <form action="{{ route('comment.like', $comment->id) }}" method="POST">
                     @csrf
-                    <button type="submit" class="like" name="like">
-                        {{ $comment->likes_count ?? 0 }}
+                    <button type="submit" class="form-btns">
+                        {{ ($comment->likes_count ?? 0) > 0 ? '+' . $comment->likes_count : '0' }}
                     </button>
                 </form>
             </div>
@@ -100,7 +98,9 @@
                 <textarea name="text" rows="2"></textarea>
                 <button type="submit" class="btns-dark">Отправить</button>
             </form>
-        @endforeach
+        @empty
+            <p class="empty">Пусто</p>
+        @endforelse
 
         <script>
             function toggleReplyForm(id) {

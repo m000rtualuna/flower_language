@@ -27,26 +27,23 @@ class PostController extends Controller
             'description' => 'required|string|min:100|max:10000',
             'category_id' => 'required|integer|exists:categories,id',
             'image' => 'required|mimes:png,jpg,jpeg|max:2048',
-            'notification' => 'boolean',
-            'notification_text' => 'nullable|string|max:255',
         ]);
 
         $validated['user_id'] = Auth::id();
         $validated['image'] = $request->file('image')->store('posts', 'public');
+        $validated['notification'] = true;
 
         $post = Post::create($validated);
 
-        if ($request->boolean('notification')) {
-            User::query()->each(function ($user) use ($post) {
-                Notification::create([
-                    'user_id' => $user->id,
-                    'post_id' => $post->id,
-                    'title' => 'Новая статья!',
-                    'description' => mb_substr($post->description, 0, 500) . '...',
-                    'is_read' => false,
-                ]);
-            });
-        }
+        User::query()->each(function ($user) use ($post) {
+            Notification::create([
+                'user_id' => $user->id,
+                'post_id' => $post->id,
+                'title' => $post->title . ' — новая статья в разделе «' . $post->category->category_name . '»',
+                'description' => mb_substr($post->description, 0, 150) . '...',
+                'is_read' => false,
+            ]);
+        });
 
         return redirect()->route('posts');
     }

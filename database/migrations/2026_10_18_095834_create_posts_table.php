@@ -12,7 +12,7 @@ return new class extends Migration {
             $table->string('title', 255);
             $table->text('description');
             $table->string('image')->nullable();
-            $table->boolean('notification')->default(false);
+            $table->boolean('notification')->default(true);
             $table->unsignedInteger('views')->default(0);
             $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');

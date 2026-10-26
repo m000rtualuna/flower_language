@@ -59,21 +59,21 @@
     </section>
 
     <section class="registration">
-        <h3>Раскройте тайны цветочного языка!</h3>
+        <h2>Раскройте тайны цветочного языка!</h2>
         <p>Сохраняйте любимые статьи в профиль, подписывайтесь на рассылку и узнавайте первыми о появлении новой
             информации!</p>
         @guest
-            <a href="#" class="btns-light">Войти в аккаунт</a>
+            <a href="{{ route('login') }}" class="btns-light">Войти в аккаунт</a>
         @endguest
     </section>
 
     <section class="flwrs-list">
         <div class="section-header">
             <h2>Популярные цветы</h2>
-            <a href="{{ route('posts') }}">Перейти к списку цветов</a>
+            <a href="{{ route('posts') }}">Перейти к полному списку</a>
         </div>
         @if($topPosts->isEmpty())
-            <p>Пока нет популярных</p>
+            <p>Пусто</p>
         @else
             <section class="flower-cards">
                 @foreach($topPosts as $post)
