@@ -9,7 +9,7 @@ return new class extends Migration {
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
-            $table->string('title', 255);
+            $table->string('title', 20);
             $table->text('description');
             $table->string('image')->nullable();
             $table->boolean('notification')->default(true);

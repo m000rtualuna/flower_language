@@ -39,7 +39,7 @@ class PostController extends Controller
             Notification::create([
                 'user_id' => $user->id,
                 'post_id' => $post->id,
-                'title' => $post->title . ' — новая статья в разделе «' . $post->category->category_name . '»',
+                'title' => $post->title . ' — новая статья в категории «' . $post->category->category_name . '»',
                 'description' => mb_substr($post->description, 0, 150) . '...',
                 'is_read' => false,
             ]);

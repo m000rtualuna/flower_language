@@ -5,21 +5,22 @@
     align-items: center;
     flex-direction: column;
     max-width: 80em;
-    width: 60%;
-    padding-bottom: 5%;
+    padding-bottom: 10%;
+    width: 100%;
 }
 .flower-cards {
     display: flex;
-    gap: 3em;
+    gap: 1em;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
     max-width: 80em;
+    width: 60%;
 }
 .flower-card {
     background-color: #839880;
-    height: 18em;
-    width: 12em;
+    height: 17em;
+    width: 11em;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -29,6 +30,9 @@
     position: relative;
     box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
     transition: transform .2s ease-in-out, box-shadow .2s ease-in-out;
+}
+.flower-card img {
+    object-fit: cover;
 }
 .flower-card:hover {
     transform: translateY(-6px);
@@ -52,17 +56,33 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 2em;
+    gap: 1.5em;
 }
 .pagination-content p {
     color: #2E432B;
 }
 .pagination-content .active-page {
     color: #839880;
+    font-weight: 600;
 }
-.pagination-content img {
-    height: 1.5em;
-    width: 1.5em;
+.pagination a {
+    text-decoration: none;
+    color: #2E432B;
+}
+.pagination a:hover {
+    color: #839880;
+}
+.pagination-arrow::before {
+    content: "";
+    display: block;
+    width: 0.55em;
+    height: 0.55em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+}
+.pagination-arrow.arrow-left::before {
+    transform: rotate(135deg);
 }
 @media (max-width: 1200px) {
     .flwrs-list {

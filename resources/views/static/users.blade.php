@@ -49,12 +49,12 @@
         </tbody>
     </table>
 
-    @if ($users->lastPage() > 1)
+    @if($users->hasPages())
         <div class="pagination">
             <div class="pagination-content">
                 @unless($users->onFirstPage())
-                    <a href="{{ $users->previousPageUrl() }}">
-                        <img src="{{ asset('images/arrow-l.svg') }}" alt="стрелка влево">
+                    <a href="{{ $users->previousPageUrl() }}" aria-label="Назад">
+                        <span class="pagination-arrow arrow-left"></span>
                     </a>
                 @endunless
 
@@ -67,8 +67,8 @@
                 @endfor
 
                 @unless($users->onLastPage())
-                    <a href="{{ $users->nextPageUrl() }}">
-                        <img src="{{ asset('images/arrow-r.svg') }}" alt="стрелка вправо">
+                    <a href="{{ $users->nextPageUrl() }}" aria-label="Вперёд">
+                        <span class="pagination-arrow"></span>
                     </a>
                 @endunless
             </div>

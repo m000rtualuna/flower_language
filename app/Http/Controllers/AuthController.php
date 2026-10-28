@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
 use App\Models\Role;
+use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
 {
@@ -37,19 +38,19 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'login' => 'required|string|min:5|max:20|regex:/^[A-Za-z0-9_]+$/|unique:users,login',
-            'password' => 'required|string|min:5|max:20',
+            'password' => ['required', 'string', 'max:20', Password::min(5)
+                ->mixedCase()
+                ->numbers()
+                ->symbols()
+            ],
         ]);
-
         $userRole = Role::where('role_name', 'user')->firstOrFail();
-
         $user = User::create([
             'login' => $validated['login'],
             'password' => Hash::make($validated['password']),
             'role_id' => $userRole->id,
         ]);
-
         Auth::login($user);
-
         return redirect()->route('home');
     }
 

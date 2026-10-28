@@ -28,37 +28,36 @@
                     <div class="flower-card">
                         <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}">
                         <p>{{ $post->title }}</p>
-                        <a href="{{ route('post.view', $post) }}" class="btns-light">Узнать больше</a>
+                        <a href="{{ route('post.view', $post) }}" class="btns-light">О цветке</a>
                     </div>
                 @endforeach
             </div>
+
+            @if($posts->hasPages())
+                <div class="pagination">
+                    <div class="pagination-content">
+                        @unless($posts->onFirstPage())
+                            <a href="{{ $posts->previousPageUrl() }}" aria-label="Назад">
+                                <span class="pagination-arrow arrow-left"></span>
+                            </a>
+                        @endunless
+
+                        @for ($i = 1; $i <= $posts->lastPage(); $i++)
+                            @if ($i == $posts->currentPage())
+                                <p class="active-page">{{ $i }}</p>
+                            @else
+                                <a href="{{ $posts->url($i) }}"><p>{{ $i }}</p></a>
+                            @endif
+                        @endfor
+
+                        @unless($posts->onLastPage())
+                            <a href="{{ $posts->nextPageUrl() }}" aria-label="Вперёд">
+                                <span class="pagination-arrow"></span>
+                            </a>
+                        @endunless
+                    </div>
+                </div>
+            @endif
+        @endif
     </section>
-    @if($posts->hasPages())
-        <div class="pagination">
-            <div class="pagination-content">
-                @unless($posts->onFirstPage())
-                    <a href="{{ $posts->previousPageUrl() }}">
-                        <img src="{{asset('images/arrow-l.svg')}}" alt="стрелка влево">
-                    </a>
-                @endunless
-
-                @for ($i = 1; $i <= $posts->lastPage(); $i++)
-                    @if ($i == $posts->currentPage())
-                        <p class="active-page">{{ $i }}</p>
-                    @else
-                        <a href="{{ $posts->url($i) }}">
-                            <p>{{ $i }}</p>
-                        </a>
-                    @endif
-                @endfor
-
-                @unless($posts->onLastPage())
-                    <a href="{{ $posts->nextPageUrl() }}">
-                        <img src="{{asset('images/arrow-r.svg')}}" alt="стрелка вправо">
-                    </a>
-                @endunless
-            </div>
-        </div>
-    @endif
-    @endif
 @endsection

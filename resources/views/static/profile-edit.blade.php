@@ -35,14 +35,13 @@
                     </ul>
                 @endif
             </div>
-
             <button type="submit" class="btns-dark">Сохранить изменения</button>
+        </form>
 
-            <form action="{{ route('profile.delete') }}" method="POST">
-                @csrf
-                <input type="hidden" name="user_id" value="{{ auth()->id() }}">
-                <button type="submit" class="btns-dark">Удалить аккаунт</button>
-            </form>
+        <form action="{{ route('profile.delete') }}" method="POST">
+            @csrf
+            <input type="hidden" name="user_id" value="{{ auth()->id() }}">
+            <button type="submit" class="btns-dark">Удалить аккаунт</button>
         </form>
     </div>
 @endsection

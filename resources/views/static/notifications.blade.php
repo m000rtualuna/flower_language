@@ -15,14 +15,14 @@
         </div>
 
         @if($notifications->isEmpty())
-            <p class="empty">Пусто</p>
+            <p class="empty">Новых уведомлений нет</p>
         @else
             @foreach($notifications as $notif)
                 <div class="notifications-content">
                     <p>{{ e($notif->title) }}</p>
                     <div class="post-link">
                         <span>{{ e($notif->description) }}</span>
-                        <a href="{{ route('post.view', $notif->post_id) }}">Читать далее</a>
+                        <a href="{{ route('notifications.read', $notif) }}">Читать далее</a>
                     </div>
                     <p>{{ $notif->created_at->diffForHumans() }}</p>
                 </div>

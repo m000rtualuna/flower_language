@@ -1,41 +1,34 @@
 .banner {
-    max-width: 120em;
-    width: 100%;
     position: relative;
-    display: flex;
-    align-items: center;
+    width: 100%;
+    max-width: 80em;
 }
 .banner img {
     width: 100%;
-    height: auto;
 }
 .banner-content {
     position: absolute;
-    top: 50%;
-    left: 10%;
-    transform: translateY(-50%);
-    text-align: left;
-    z-index: 1;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    gap: 2em;
+    justify-content: center;
+    padding-left: 15%;
     color: #e2e2e2;
-}
-.banner-content p {
-    font-size: 2em;
-    width: 60%;
+    gap: 2%;
 }
 .banner-content h1 {
-    font-size: 3em;
     font-weight: normal;
+    border-bottom: 2px solid #e2e2e2;
+    padding-bottom: 1rem;
+    max-width: 8em;
     color: #e2e2e2;
     text-align: left;
-    border-bottom: 3px solid #e2e2e2;
-    padding-bottom: 1rem;
-    width: calc(30%);
+}
+.banner-content p {
+    max-width: 22em;
 }
 .floriography-overview {
-    width: 80%;
+    width: 60%;
     max-width: 80em;
     flex-direction: column;
     display: flex;
@@ -46,14 +39,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    border-left: 3px solid #839880;
+    background: linear-gradient(#839880, #5e735b) left / 3px 100% no-repeat;
     flex-direction: column;
 }
 .floriography-definition-right {
     display: flex;
     justify-content: center;
     align-items: center;
-    border-right: 3px solid #839880;
+    background: linear-gradient(#5e735b, #839880) right / 3px 100% no-repeat;
 }
 .floriography-definition p,
 .floriography-definition-right p {
@@ -67,30 +60,29 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 25em;
-    background-color: #839880;
+    height: 30em;
+    width: 100%;
     gap: 1.5em;
     text-align: center;
-    color: #e2e2e2;
-    flex-wrap: wrap;
-    width: 100%;
-    background-image: url('/public/images/flwr-2.png'), url('/public/images/flwr-3.png'), url('/public/images/flwr-1.png');
-    background-position: 5% 15%, 75% 80%, 95% 35%;
-    background-size: 15% auto, 5% auto, 15% auto;
-    background-repeat: no-repeat, no-repeat, no-repeat;
-}
-.registration h2 {
-    color: #e2e2e2;
-    font-weight: normal;
+    background-color: #e2e2e2;
+    color: #333333;
+    background-image: radial-gradient(
+        ellipse 40% 50% at center,
+        #b4bfb4 0%,
+        #b9c2b9 10%,
+        #bdc6bd 20%,
+        #c2cac2 30%,
+        #c6cdc6 40%,
+        #cbd0cb 50%,
+        #d0d4d0 60%,
+        #d4d8d4 70%,
+        #d9dbd9 80%,
+        #dcdedc 88%,
+        #e0e1e0 96%,
+        #e2e2e2 100%
+    );
 }
 @media (max-width: 700px) {
-    .banner-content {
-        gap: 0.2em;
-    }
-    .banner-content h1 {
-        font-size: 1em;
-    }
-    .banner-content p,
     .floriography-definition p,
     .floriography-definition-right p {
         font-size: 0.8em;

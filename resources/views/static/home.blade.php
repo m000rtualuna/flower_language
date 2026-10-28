@@ -60,10 +60,9 @@
 
     <section class="registration">
         <h2>Раскройте тайны цветочного языка!</h2>
-        <p>Сохраняйте любимые статьи в профиль, подписывайтесь на рассылку и узнавайте первыми о появлении новой
-            информации!</p>
+        <p>Сохраняйте любимые статьи и узнавайте о новых публикациях первыми</p>
         @guest
-            <a href="{{ route('login') }}" class="btns-light">Войти в аккаунт</a>
+            <a href="{{ route('login') }}" class="btns-dark">Присоединиться</a>
         @endguest
     </section>
 
@@ -80,7 +79,7 @@
                     <div class="flower-card">
                         <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}">
                         <p>{{ $post->title }}</p>
-                        <a href="{{ route('post.view', $post) }}" class="btns-light">Узнать больше</a>
+                        <a href="{{ route('post.view', $post) }}" class="btns-light">О цветке</a>
                     </div>
                 @endforeach
             </section>

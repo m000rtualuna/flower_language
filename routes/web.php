@@ -46,6 +46,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware(RoleMiddleware::class . ':2')->group(function () {
         Route::get('/notifications', [NotificationController::class, 'notifications'])->name('notifications');
         Route::post('/notifications/all-read', [NotificationController::class, 'notificationsAllRead'])->name('notifications.all-read');
+        Route::get('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
 
         Route::post('/post/{postId}/comment', [CommentController::class, 'commentCreate'])->name('comment.create');
         Route::post('/posts/{postId}/reply', [CommentController::class, 'replyCreate'])->name('comment.reply');

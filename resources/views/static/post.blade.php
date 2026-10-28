@@ -19,11 +19,15 @@
                 @endif
             </div>
 
-            @if(auth()->check() && auth()->user()->role_id != 1)
+            @if(auth()->guest() || auth()->user()->role_id !== 1)
                 <form action="{{ route('post.favorite', $post->id) }}" method="POST">
                     @csrf
-                    <button type="submit">
-                        {{ $post->is_favorited ? 'Убрать из избранного' : 'В избранное' }}
+                    <button type="submit" class="btn-favorite">
+                        @auth
+                            {{ $post->is_favorited ? 'Удалить из избранного' : 'В избранное' }}
+                        @else
+                            В избранное
+                        @endauth
                     </button>
                 </form>
             @endif
@@ -56,9 +60,9 @@
         @forelse($post->comments as $comment)
             <div class="comment">
                 <div class="comment-info">
-                    <p>{{ $comment->user->login ?? 'Гость' }}</p>
+                    <p>&#64;{{ $comment->user->login ?? 'Гость' }}</p>
                     @if($comment->parent)
-                        <p>{{ $comment->parent->user->login ?? 'Гость' }}, {{ $comment->text }}</p>
+                        <p>&#64;{{ $comment->parent->user->login ?? 'Гость' }}, {{ $comment->text }}</p>
                     @else
                         <p>{{ $comment->text }}</p>
                     @endif
@@ -66,14 +70,12 @@
                         <p>{{ $comment->created_at->format('d.m.y H:i') }}</p>
 
                         @if(!auth()->check() || auth()->user()->role_id != 1)
-                            <span>|</span>
                             <button type="button" class="form-btns" onclick="toggleReplyForm({{ $comment->id }})">
                                 Ответить
                             </button>
                         @endif
 
                         @if(auth()->check() && (auth()->id() == $comment->user_id || auth()->user()->role_id == 1))
-                            <span>|</span>
                             <form action="{{ route('comment.delete', $comment->id) }})" method="POST">
                                 @csrf
                                 @method('DELETE')
@@ -99,7 +101,7 @@
                 <button type="submit" class="btns-dark">Отправить</button>
             </form>
         @empty
-            <p class="empty">Пусто</p>
+            <p class="empty">Пока никто не поделился мнением</p>
         @endforelse
 
         <script>

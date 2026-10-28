@@ -11,7 +11,6 @@
     box-sizing: border-box;
     text-decoration: none;
     font-family: 'Merriweather', sans-serif;
-    overflow-wrap: break-word;
 }
 body {
     background-color: #E2E2E2;
@@ -33,7 +32,7 @@ header {
     justify-content: space-between;
     align-items: center;
     max-width: 80em;
-    width: 60%;
+    width: 50%;
     flex-wrap: wrap;
     padding: 1% 0;
     gap: 1em;
@@ -116,8 +115,10 @@ header {
 .footer-links {
     display: flex;
     justify-content: space-between;
-    gap: 5%;
-    width: 40%;
+    gap: 2%;
+    width: 35%;
+    white-space: nowrap;
+    flex-wrap: wrap;
 }
 .nav-bottom a,
 .error-content a,
@@ -126,6 +127,7 @@ header {
 .notifications-content a:hover,
 p.empty {
     color: #2E432B;
+    text-align: center;
 }
 .search-container {
     position: relative;
@@ -167,7 +169,7 @@ footer {
     justify-content: flex-end;
     align-items: flex-end;
     height: 13em;
-    width: 60%;
+    width: 50%;
     max-width: 80em;
     flex-wrap: wrap;
     padding-bottom: 1em;
@@ -189,6 +191,10 @@ footer {
 a, button, input, textarea, select {
     transition: color .2s ease-in-out, background-color .2s ease-in-out;
 }
+p, span {
+    overflow-wrap: break-word;
+    min-width: 0;
+}
 main {
     display: flex;
     flex-direction: column;
@@ -204,7 +210,12 @@ main {
     justify-content: space-between;
     flex-wrap: wrap;
     align-items: center;
-    padding-top: 5%;
+    margin-top: 5%;
+    padding: 1em 0;
+    background-image: linear-gradient(to right, #5e735b 0%, #839880 60%, rgba(131, 152, 128, 0) 100%);
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100% 2px;
 }
 .section-header button,
 .section-header a {
@@ -213,40 +224,32 @@ main {
     color: #2E432B;
     font-size: 1rem;
     cursor: pointer;
+    text-align: center;
 }
 .actions-group {
     display: flex;
     justify-content: space-between;
-    gap: 5%;
+    gap: 1em;
 }
-.form-actions-group {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5em;
+.btns-light,
+.btns-dark {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid;
+    padding: 0.55em 1.4em;
+    font-size: 0.9em;
+    text-align: center;
 }
 .btns-light {
     color: #E2E2E2;
-    display: flex;
-    border: 2px solid #E2E2E2;
-    height: 3em;
-    width: 10em;
-    justify-content: center;
-    align-items: center;
+    border-color: #E2E2E2;
     background-color: rgba(226, 226, 226, 0.1);
-    text-align: center;
 }
 .btns-dark {
     color: #2E432B;
-    display: flex;
-    border: 2px solid #2E432B;
-    height: 3em;
-    width: 10em;
-    justify-content: center;
-    align-items: center;
+    border-color: #2E432B;
     background-color: rgba(46, 67, 43, 0.1);
-    text-align: center;
-    font-size: 1em;
 }
 .btns-light:hover {
     background-color: rgba(226, 226, 226, 0.3);
@@ -309,18 +312,28 @@ textarea::placeholder,
 select option {
     color: #5b6e5b;
 }
+table {
+    border-collapse: collapse;
+    border: 2px solid #2E432B;
+}
 th, td {
     padding: 1em;
     text-align: center;
     vertical-align: middle;
     font-weight: normal;
+    color: #2E432B;
     background-color: rgba(46, 67, 43, 0.02);
+}
+th {
+    background-color: rgba(46, 67, 43, 0.12);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 .notifications {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 1em;
+    gap: 2em;
     width: 100%;
     max-width: 80em;
     display: flex;
@@ -340,26 +353,27 @@ th, td {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 4em;
+    height: 25em;
     width: 100%;
-    height: 80vh;
-    background-image: url('/public/images/flwr-1.png'),
-    url('/public/images/flwr-2.png'),
-    url('/public/images/flwr-3.png'),
-    url('/public/images/flwr-4.png');
-    background-position: 5% 70%,
-    30% 15%,
-    80% 90%,
-    85% 20%;
-    background-size: 10% auto,
-    10% auto,
-    10% auto,
-    10% auto;
-    background-repeat: no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat;
-    color: #2E432B;
+    gap: 1.5em;
+    text-align: center;
+    background-color: #e2e2e2;
+    color: #333333;
+    background-image: radial-gradient(
+        ellipse 40% 50% at center,
+        #b4bfb4 0%,
+        #b9c2b9 10%,
+        #bdc6bd 20%,
+        #c2cac2 30%,
+        #c6cdc6 40%,
+        #cbd0cb 50%,
+        #d0d4d0 60%,
+        #d4d8d4 70%,
+        #d9dbd9 80%,
+        #dcdedc 88%,
+        #e0e1e0 96%,
+        #e2e2e2 100%
+    );
 }
 .simple-title {
     display: flex;
@@ -367,63 +381,68 @@ th, td {
     justify-content: center;
     flex-wrap: wrap;
     align-items: center;
+    padding-top: 5%;
 }
-@media (max-width: 1300px) {
-    .btns-dark,
-    .btns-light {
-        font-size: 0.8em;
-    }
-    .form,
-    .notifications-content,
-    .comments {
-        width: 70%;
-    }
-    .flower-description {
-        width: 100%;
-        justify-content: center;
-    }
-    th,td {
-        padding: 0.5em;
-    }
-    .section-header {
-        width: 90%;
-    }
+.favorites {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
 }
-@media (max-width: 768px) {
+@media (max-width: 800px) {
     .header-top,
     .header-bottom {
         flex-wrap: wrap;
         justify-content: center;
     }
     .logo,
-    .nav-top {
+    .nav-top,
+    .search-container {
         width: 100%;
     }
     .nav-bottom {
         width: 100%;
         justify-content: center;
         gap: 1em;
-    }
-    .search-container {
-        width: 100%;
-        max-width: 20em;
     }
     .section-header {
         justify-content: center;
         gap: 1em;
         text-align: center;
+        width: 90%;
     }
-}
-@media (max-width: 480px) {
+    .notifications-content,
+    .flower-cards,
+    .flower-description,
+    .comments,
+    .form {
+        width: 90%;
+    }
+    .footer-content {
+        width: 90%;
+        justify-content: center;
+    }
+    .nav-top {
+        gap: 1em;
+    }
     .header-top,
     .header-bottom {
         padding: 2% 0;
     }
-    .nav-top {
-        gap: 1em;
-        flex-wrap: wrap;
-    }
+    .nav-top,
     .nav-bottom {
         flex-wrap: wrap;
+    }
+    table select {
+        padding: 0.5em;
+    }
+    th,
+    td {
+        padding: 0.5em 0.3em;
+    }
+    .floriography-overview {
+        width: 90%;
     }
 }
