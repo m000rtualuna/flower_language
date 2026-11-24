@@ -37,11 +37,9 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'login' => 'required|string|min:5|max:20|regex:/^[A-Za-z0-9_]+$/|unique:users,login',
-            'password' => ['required', 'string', 'max:20', Password::min(5)
-                ->mixedCase()
-                ->numbers()
-                ->symbols()
+            'login' => ['required', 'string', 'min:5', 'max:20', 'regex:/^[A-Za-z0-9_]+$/', 'unique:users,login'],
+            'password' => ['required', 'string', 'max:20',
+                Password::min(5)->numbers()->symbols()->mixedCase(),
             ],
         ]);
         $userRole = Role::where('role_name', 'user')->firstOrFail();

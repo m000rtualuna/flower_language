@@ -1,4 +1,5 @@
-.flwrs-list {
+.flwrs-list,
+.flwrs-list-home {
     display: flex;
     gap: 4em;
     justify-content: center;

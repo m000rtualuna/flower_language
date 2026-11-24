@@ -1,12 +1,12 @@
 @extends('layouts.main')
 
 @section('header-title')
-    Создание поста
+    Создание статьи
 @endsection
 
 @section('content')
     <div class="form-container">
-        <h2>Создание поста</h2>
+        <h2>Создание статьи</h2>
 
         <form action="{{ route('post.save') }}" class="form" method="POST" enctype="multipart/form-data">
             @csrf

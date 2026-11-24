@@ -60,9 +60,9 @@
         @forelse($post->comments as $comment)
             <div class="comment">
                 <div class="comment-info">
-                    <p>&#64;{{ $comment->user->login ?? 'Гость' }}</p>
+                    <p>&#64;{{ $comment->user->login ?? 'Удалённый пользователь' }}</p>
                     @if($comment->parent)
-                        <p>&#64;{{ $comment->parent->user->login ?? 'Гость' }}, {{ $comment->text }}</p>
+                        <p>&#64;{{ $comment->parent->user->login ?? 'Удалённый пользователь' }}, {{ $comment->text }}</p>
                     @else
                         <p>{{ $comment->text }}</p>
                     @endif
@@ -87,7 +87,7 @@
 
                 <form action="{{ route('comment.like', $comment->id) }}" method="POST">
                     @csrf
-                    <button type="submit" class="form-btns">
+                    <button type="submit" class="form-btns like-btn">
                         {{ ($comment->likes_count ?? 0) > 0 ? '+' . $comment->likes_count : '0' }}
                     </button>
                 </form>

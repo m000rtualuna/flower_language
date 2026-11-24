@@ -1,7 +1,7 @@
 .banner {
     position: relative;
     width: 100%;
-    max-width: 80em;
+    max-width: 60em;
 }
 .banner img {
     width: 100%;
@@ -60,7 +60,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 30em;
+    height: 26em;
     width: 100%;
     gap: 1.5em;
     text-align: center;
@@ -81,6 +81,9 @@
         #e0e1e0 96%,
         #e2e2e2 100%
     );
+}
+.flwrs-list-home .section-header {
+    margin: 0;
 }
 @media (max-width: 700px) {
     .floriography-definition p,

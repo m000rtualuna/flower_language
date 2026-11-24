@@ -16,7 +16,7 @@ class Notification extends Model
         static::created(function (Notification $notification) {
             $keepIds = static::where('user_id', $notification->user_id)
                 ->orderByDesc('created_at')
-                ->limit(2)
+                ->limit(3)
                 ->pluck('id');
 
             static::where('user_id', $notification->user_id)

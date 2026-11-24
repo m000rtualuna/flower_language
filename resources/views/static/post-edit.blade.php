@@ -1,12 +1,12 @@
 @extends('layouts.main')
 
 @section('header-title')
-    Редактирование поста
+    Редактирование статьи
 @endsection
 
 @section('content')
     <div class="form-container">
-        <h2>Редактирование поста</h2>
+        <h2>Редактирование статьи</h2>
 
         <form action="{{ route('post.update', $post->id) }}" class="form" method="POST" enctype="multipart/form-data">
             @csrf

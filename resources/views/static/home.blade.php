@@ -66,7 +66,7 @@
         @endguest
     </section>
 
-    <section class="flwrs-list">
+    <section class="flwrs-list-home">
         <div class="section-header">
             <h2>Популярные цветы</h2>
             <a href="{{ route('posts') }}">Перейти к полному списку</a>

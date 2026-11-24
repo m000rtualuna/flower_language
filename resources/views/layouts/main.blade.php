@@ -37,7 +37,7 @@
                         <div class="admin-dropdown">
                             <span class="admin-dropdown-toggle">Управление</span>
                             <div class="admin-dropdown-menu">
-                                <a href="{{ route('post.create') }}">Создать пост</a>
+                                <a href="{{ route('post.create') }}">Добавить статью</a>
                                 <a href="{{ route('users') }}">Пользователи</a>
                             </div>
                         </div>

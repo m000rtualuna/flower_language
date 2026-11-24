@@ -271,10 +271,12 @@ h2, h1 {
 .error-list {
     list-style: none;
 }
+.error-list li {
+    padding-bottom: 0.5em;
+}
 .form-container {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     width: 100%;
     min-height: 100vh;
@@ -430,6 +432,7 @@ th {
     .header-top,
     .header-bottom {
         padding: 2% 0;
+        width: 80%;
     }
     .nav-top,
     .nav-bottom {

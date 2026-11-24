@@ -16,15 +16,15 @@ class DatabaseSeeder extends Seeder
         $userRole = Role::firstOrCreate(['role_name' => 'user']);
 
         User::firstOrCreate(
-            ['login' => 'asdasd'],
+            ['login' => 'admin'],
             [
-                'password' => Hash::make('asdasd'),
+                'password' => Hash::make('admin'),
                 'role_id' => $adminRole->id,
             ]
         );
 
         $initialCategories = [
-            'Любовь', 'Дружба', 'Благодарность', 'Поздравление', 'Сочувствие', 'Восхищение', 'Прощение'
+            'Любовь', 'Поздравление', 'Примирение', 'Поддержка', 'Уважение', 'Сочувствие'
         ];
 
         foreach ($initialCategories as $category_name) {
