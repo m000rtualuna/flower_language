@@ -6,19 +6,10 @@ use App\Models\Comment;
 use Illuminate\Http\Request;
 use App\Models\Like;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Routing\Controllers\Middleware;
-use Illuminate\Routing\Controllers\HasMiddleware;
 
 
-class CommentController extends Controller implements HasMiddleware
+class CommentController extends Controller
 {
-
-    public static function middleware(): array
-    {
-        return [
-            new Middleware('auth', only: ['commentCreate', 'replyCreate', 'toggleLike']),
-        ];
-    }
 
     public function commentCreate(Request $request, int $postId)
     {
@@ -42,13 +33,15 @@ class CommentController extends Controller implements HasMiddleware
             'text' => 'required|string|min:1|max:255',
             'parent_id' => 'required|integer|exists:comments,id',
         ]);
+
         Comment::create([
             'user_id' => Auth::id(),
             'post_id' => $postId,
             'parent_id' => $validated['parent_id'],
-            'text' => strip_tags($validated['text']),
+            'text' => $validated['text'],
             'likes' => 0,
         ]);
+
         return back();
     }
 
@@ -68,6 +61,7 @@ class CommentController extends Controller implements HasMiddleware
 
     public function commentDelete(Comment $comment)
     {
+        abort_unless(Auth::id() === $comment->user_id || Auth::user()?->getAttribute('role_id') === 1, 403);
         $comment->replies()->delete();
         $comment->delete();
         return back();
