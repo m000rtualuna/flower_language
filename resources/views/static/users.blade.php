@@ -25,7 +25,6 @@
                 <td>
                     <form action="{{ route('user.update', $user) }}" method="POST">
                         @csrf
-                        @method('PUT')
                         <select name="role" class="select" onchange="this.form.submit()">
                             <option value="user" {{ $user->role_id === 2 ? 'selected' : '' }}>
                                 Пользователь
@@ -40,7 +39,6 @@
                 <td>
                     <form action="{{ route('user.delete', $user) }}" method="POST">
                         @csrf
-                        @method('DELETE')
                         <button type="submit" class="form-btns">Удалить</button>
                     </form>
                 </td>

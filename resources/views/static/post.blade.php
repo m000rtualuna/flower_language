@@ -13,7 +13,6 @@
                     <a href="{{ route('post.edit', $post->id) }}">Редактировать</a>
                     <form action="{{ route('post.delete', $post->id) }}" method="POST">
                         @csrf
-                        @method('DELETE')
                         <button type="submit">Удалить</button>
                     </form>
                 @endif
@@ -62,7 +61,8 @@
                 <div class="comment-info">
                     <p>&#64;{{ $comment->user->login ?? 'Удалённый пользователь' }}</p>
                     @if($comment->parent)
-                        <p>&#64;{{ $comment->parent->user->login ?? 'Удалённый пользователь' }}, {{ $comment->text }}</p>
+                        <p>&#64;{{ $comment->parent->user->login ?? 'Удалённый пользователь' }}
+                            , {{ $comment->text }}</p>
                     @else
                         <p>{{ $comment->text }}</p>
                     @endif
@@ -78,7 +78,6 @@
                         @if(auth()->check() && (auth()->id() == $comment->user_id || auth()->user()->role_id == 1))
                             <form action="{{ route('comment.delete', $comment->id) }})" method="POST">
                                 @csrf
-                                @method('DELETE')
                                 <button type="submit" class="form-btns">Удалить</button>
                             </form>
                         @endif

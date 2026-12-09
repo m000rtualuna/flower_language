@@ -12,7 +12,7 @@
             <div class="actions-group">
                 <a href="{{ route('profile.edit') }}">Редактировать</a>
 
-                <form action="{{ route('logout') }}" method="get">
+                <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit">Выйти</button>
                 </form>
